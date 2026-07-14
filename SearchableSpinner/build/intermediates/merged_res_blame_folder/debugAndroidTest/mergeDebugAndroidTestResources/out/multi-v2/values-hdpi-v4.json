@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.androidbuts.multispinnerfilter.test.SearchableSpinner-mergeDebugAndroidTestResources-10:/values-hdpi-v4/values-hdpi-v4.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\sysdev_prabir.GENIUS\\.gradle\\caches\\transforms-4\\168b3ecf8d1f0239e27f6ffe44f4217e\\transformed\\appcompat-1.0.0\\res\\values-hdpi-v4\\values-hdpi-v4.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "6",
+                        "endColumns": "13",
+                        "endOffsets": "327"
+                    }
+                }
+            ]
+        }
+    ]
+}

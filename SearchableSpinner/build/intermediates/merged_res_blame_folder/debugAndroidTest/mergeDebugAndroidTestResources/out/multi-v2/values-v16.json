@@ -1,0 +1,38 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.androidbuts.multispinnerfilter.test.SearchableSpinner-mergeDebugAndroidTestResources-10:/values-v16/values-v16.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\sysdev_prabir.GENIUS\\.gradle\\caches\\transforms-4\\ec1ecd11eb2ac32af350ea10feaca537\\transformed\\core-1.0.0\\res\\values-v16\\values-v16.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "65",
+                        "endOffsets": "116"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\sysdev_prabir.GENIUS\\.gradle\\caches\\transforms-4\\168b3ecf8d1f0239e27f6ffe44f4217e\\transformed\\appcompat-1.0.0\\res\\values-v16\\values-v16.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "5",
+                        "endColumns": "12",
+                        "endOffsets": "223"
+                    },
+                    "to": {
+                        "startLines": "3",
+                        "startColumns": "4",
+                        "startOffsets": "121",
+                        "endLines": "6",
+                        "endColumns": "12",
+                        "endOffsets": "289"
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Camera Features -->
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+
+    <uses-feature
+        android:name="android.hardware.camera.flash"
+        android:required="false" />
+
+    <!-- Permissions -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Android 12 and below -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <!-- Android 13+ -->
+    <!--    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />-->
+
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.GeniusBGVNew"
+        tools:targetApi="31">
+
+        <activity
+            android:name=".activity.cifform.BGCCheckActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value=""/>
+        </activity>
+        <activity android:name=".activity.LOAActivity"
+            android:screenOrientation="userPortrait"></activity>
+
+        <activity android:name=".activity.cifform.CiFDocUploadActivity"
+            android:screenOrientation="userPortrait"></activity>
+        <activity android:name=".activity.cifform.DocumentActivity"
+            android:screenOrientation="userPortrait"></activity>
+        <activity
+            android:name="com.geniusbgv.bgv.activity.AddressVerficationOptionActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.ResidentialFeedbaxkActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name=".activity.cifform.PersonalInformationActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name=".activity.cifform.FamilyMemberDetailsActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name=".activity.cifform.EducationalInformation"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name=".activity.cifform.EmploymentHistoryActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.QRCodeScannerActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.LoginDashboardActivity"
+            android:screenOrientation="userPortrait" />
+        <activity android:name="com.geniusbgv.bgv.activity.KycDashboardActivity" />
+        <activity android:name="com.geniusbgv.bgv.activity.CandidateDashboardActivity" />
+        <activity android:name="com.geniusbgv.bgv.activity.ManageCaseActivity" />
+        <activity android:name="com.geniusbgv.bgv.activity.DocUploadActivity" />
+        <activity android:name="com.geniusbgv.bgv.activity.AddCaseActivity" />
+        <activity android:name="com.geniusbgv.bgv.activity.CaseDashboardActivity" />
+        <activity android:name="com.geniusbgv.bgv.activity.PolliticalActivity" />
+        <activity android:name="com.geniusbgv.bgv.activity.NomineeActivity" />
+        <activity android:name="com.geniusbgv.bgv.activity.PresentAddressActivity" />
+        <activity android:name="com.geniusbgv.bgv.activity.AddressOptionActivity" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.Camera2Activity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.FrontCamera2Activity"
+            android:screenOrientation="userPortrait" />
+
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false" />
+
+        <activity android:name="com.geniusbgv.bgv.activity.SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.geniusbgv.bgv.activity.LoginActivity"
+            android:screenOrientation="userPortrait"></activity>
+        <activity
+            android:name="com.geniusbgv.bgv.activity.UserDashBoardActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.PreviewActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.VerificationDashboardActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.CandidateActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.AddressVerficationDocActivity"
+            android:parentActivityName="com.geniusbgv.bgv.activity.UserDashBoardActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.AddressVerficationFormActivity"
+            android:parentActivityName="com.geniusbgv.bgv.activity.CandidateActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.ClintListActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.CheckingActivity"
+            android:screenOrientation="userPortrait" />
+
+        <!-- <meta-data
+             android:name="com.google.android.gms.version"
+             android:value="@integer/google_play_services_version" />
+         <meta-data
+             android:name="com.google.android.geo.API_KEY"
+             android:value="${MAPS_API_KEY}"/>-->
+        <!--<meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="@string/google_maps_key" />-->
+
+        <activity
+            android:name="com.geniusbgv.bgv.activity.FeedBackDashBoardActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.ContactPersonActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.ClientListActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.FeedBackActivity"
+            android:screenOrientation="userPortrait" />
+        <activity android:name="com.geniusbgv.bgv.activity.SignatureActivity" />
+        <activity android:name="com.geniusbgv.bgv.activity.ResiDancialFeedBackReportActivity" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.PresentPicActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.AnsReportActivity"
+            android:theme="@style/Theme.AppCompat.Dialog" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.FeedBackreportActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.ClientDashBoardActivity"
+            android:screenOrientation="userPortrait" />
+        <activity
+            android:name="com.geniusbgv.bgv.activity.AndroidXCamera.AndroidXCameraActivity"
+            android:hardwareAccelerated="true" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="android.getqardio.com.gmslocationtest"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+
+        <activity android:name="com.geniusbgv.bgv.activity.SuccessActivity" />
+        <activity
+            android:name=".activity.cifform.RefrenceCheck"
+            android:screenOrientation="userPortrait" />
+        <!--<activity android:name="com.wajahatkarim3.longimagecamera.LongImageFrontCameraActivity" />-->
+        <activity
+            android:name="com.geniusbgv.bgv.activity.TutorialActivity"
+            android:exported="true"
+            android:screenOrientation="userPortrait"></activity>
+        <activity
+            android:name="com.geniusbgv.bgv.activity.VideoViewActivity"
+            android:screenOrientation="userLandscape" />
+
+        <activity
+            android:name="com.geniusbgv.bgv.CropImage.CropImageActivity"
+            android:exported="true"
+            android:theme="@style/CropImage"/>
+
+    </application>
+
+</manifest>

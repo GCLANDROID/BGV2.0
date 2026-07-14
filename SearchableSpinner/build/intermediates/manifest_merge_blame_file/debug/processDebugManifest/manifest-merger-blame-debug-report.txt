@@ -1,0 +1,12 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.androidbuts.multispinnerfilter" >
+4
+5    <uses-sdk android:minSdkVersion="14" />
+6
+7    <application android:allowBackup="true" >
+7-->C:\Users\sysdev_prabir.GENIUS\AndroidStudioProjects\GeniusBGVNew\SearchableSpinner\src\main\AndroidManifest.xml:4:5-6:19
+7-->C:\Users\sysdev_prabir.GENIUS\AndroidStudioProjects\GeniusBGVNew\SearchableSpinner\src\main\AndroidManifest.xml:4:18-44
+8    </application>
+9
+10</manifest>

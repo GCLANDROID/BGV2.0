@@ -1,0 +1,45 @@
+package com.geniusbgv.bgv.utility;
+public class Api {
+    public static String BASE_URL = "https://cloud.geniusconsultant.com/GeniusBGVAPI/";
+    public static String sManageLogin = BASE_URL+"BGV/api/v2/token";
+    public static String sGetCIFList = BASE_URL+"api/v2/ManageLogin/GetCIFList";
+    public static String sPostLogin = BASE_URL+"api/v2/PostLogin";
+    public static String sCandidateConsent= BASE_URL+"api/v2/CandidateConsent";
+    public static String sIsConsent = BASE_URL+"api/v2/ManageCandidate/IsConsent";
+    public static String sCandidateDetails = BASE_URL+"api/v2/CandidateDetails";
+    public static String sCIFSteps = BASE_URL+"api/v2/ManageCIF/CIFSteps";
+    public static String sIsAddressFeedbackV2= BASE_URL+"api/v2/ManageCandidate/IsAddressFeedbackv2";
+    public static String sResidenceFeedbackByCandidate = BASE_URL+"api/v2/ResidenceFeedbackbyCandidate";
+    public static String sSaveAddressDocs = BASE_URL+"api/v2/ResidentialDocs/SaveAddressDocs";
+    public static String sDeleteAddressDocs = BASE_URL+"api/v2/ResidentialDocs/DeleteAddressDocs";
+    public static String sGetAddressDocsV2 = BASE_URL+"api/v2/ResidentialDocs/GetAddressDocsV2";
+    public static String sResidentialFeedBackGetV2= BASE_URL+"api/v2/ManageResidentialFeedBackGet/ResidentialFeedBackGetv2";
+    public static String sManageResidentialFeedBackGet= BASE_URL+"api/v2/ManageResidentialFeedBackGet";
+    public static String sCheckAddressDocs = BASE_URL+"api/v2/ResidentialDocs/CheckAddressDocs";
+    public static String sFinaInMail = BASE_URL+"api/v2/ResidentialDocs/FInalnMail";
+    public static String sResetCandidateV2 = BASE_URL+"api/v2/ManageCandidate/ResetCandidatev2";
+    public static String sGetPersonalDetails = BASE_URL+"api/v2/ManageCIF/GetPersonalDetails";
+    public static String sPersonalDetails = BASE_URL+"api/v2/PersonalDetails";
+    public static String sUpdatePersonalDetails = BASE_URL+"api/v2/ManageCIF/UpdatePersonalDetails";
+    public static String sCheckavAilable = BASE_URL+"api/v2/Case/CheckavAilable";
+    public static String sGetFamilyNDocs = BASE_URL+"api/v2/CIF/GetFamilyDocs";
+    public static String sUpdateFamilyNDocs = BASE_URL+"api/v2/ManageCIF/UpdateFamilyNDocs";
+    public static String sGetResetCIF = BASE_URL+"api/v2/ManageCIF/GetResetCIF";
+    public static String sFamilyNDocs = BASE_URL+"api/v2/ManageCIF/FamilyNDocs";
+    public static String sEducationalInfo = BASE_URL+"api/v2/ManageCIF/EducationalInfo";
+    public static String sGetEducationalInfo = BASE_URL+"api/v2/ManageCIF/GetEducationalInfo";
+    public static String sUpdateEducationalInfo = BASE_URL+"api/v2/ManageCIF/UpdateEducationalInfo";
+    public static String sEmploymentHistory = BASE_URL+"api/v2/ManageCIF/EmploymentHistory2";
+    public static String sGetReferenceInfo = BASE_URL+"api/v2/ManageCIF/GetReferenceInfo";
+    public static String sUpdateReferenceInfo = BASE_URL+"api/v2/ManageCIF/UpdateReferenceInfo";
+    public static String sReferenceInfo = BASE_URL+"api/v2/ManageCIF/ReferenceInfo";
+    public static String sGetCIF_Final= BASE_URL+"api/v2/ManageCIF/getCIFFinal";
+    public static String sUpdateEmploymentHistory = BASE_URL+"api/v2/ManageCIF/EmploymentHistory2";
+    public static String sVerificationTypeDropDown = BASE_URL+"api/Case/VerificationTypeDropDown";
+    public static String sSubVerificationTypeDropDown = BASE_URL+"api/Case/SubVerificationTypeDropDown";
+    public static String sGetEmploymentHistory = BASE_URL+"api/v2/ManageCIF/GetEmploymentHistory";
+    public static String sManageCIF_upload = BASE_URL+"api/v2/ManageCIF/upload";
+    public static String sGetFiles = BASE_URL+"api/v2/ManageCIF/GetFiles";
+    public static String sFileDelete = BASE_URL+"api/v2/ManageCIF/FileDelete";
+    //api/v2/ManageCIF/GetFiles
+}

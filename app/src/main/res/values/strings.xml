@@ -1,0 +1,51 @@
+<resources>
+    <string name="app_name">GENIUS.BGV</string>
+    <string name="descriptionwords">I hereby undertake that all informations provided by me in this form are true and accurate to the best of my knowledge and belief. I am giving my consent to take any verification (based on the details given above) as may be required by Genius HRTech Limited (Formerly known as Genius Consultants Limited). and release Genius HRTech Limited from any liability that may arise from such verification.
+I authorize an inquiry to be made on the information contained in this form. Former employers and officials of education institutes are authorized to give information about me and I release them from all liability for issuing such information.</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+
+    <string name="next">NEXT</string>
+
+    <string name="skip">SKIP</string>
+
+    <string name="start">GOT IT</string>
+
+    <string name="capture_button_description">Capture Image</string>
+    <string name="Marks_obtained">Marks\nobtained<font color='#FF0000'>\n<b>(%)</b></font></string>
+    <string name="Present_Address">Present Address<font color='#FF0000'><b> *</b></font></string>
+    <string name="Father_Name">Fathers Name<font color='#FF0000'><b> *</b></font></string>
+    <string name="Date_of_Birth">Date of Birth<font color='#FF0000'><b> *</b></font></string>
+    <string name="Marital_Status">Marital Status<font color='#FF0000'><b> *</b></font></string>
+    <string name="Period_of_Stay">Period of Stay<font color='#FF0000'><b> *</b></font></string>
+    <string name="Gender">Gender<font color='#FF0000'><b> *</b></font></string>
+    <string name="Mobile_Number">Mobile Number<font color='#FF0000'><b> *</b></font></string>
+    <string name="Deleted_alert"> <font color='#FF0000'><b>\n</b></font></string>
+    <string name="copyright_sign">\u00A9</string>
+    <string name="Candidate_Name">Candidate Name<font color='#FF0000'><b> *</b></font></string>
+    <string name="Full_Address">Full Address<font color='#FF0000'><b> *</b></font></string>
+    <string name="Address_Type">Address Type<font color='#FF0000'><b> *</b></font></string>
+    <string name="Period_of_Stay_2">Period of Stay</string>
+    <string name="Residence_Type">Residence Type</string>
+    <string name="Police_Station">Police Station<font color='#FF0000'><b> *</b></font></string>
+    <string name="Contact_Number">Contact Number<font color='#FF0000'><b> *</b></font></string>
+    <string name="Verifier_Name">Verifier Name</string>
+    <string name="Verifier_Address">Verifier Address</string>
+    <string name="Verifier_Contact">Verifier Contact</string>
+    <string name="Documents">Documents</string>
+    <string name="Relationship_with_Candidate">Relationship with Candidate</string>
+    <string name="Signature">Signature<font color='#FF0000'><b> *</b></font></string>
+    <string name="Comments">Comments</string>
+
+
+    <string name="pick_image_intent_chooser_title">Select source</string>
+    <string name="crop_image_activity_no_permissions">Cancelling, required permissions are not granted</string>
+    <string name="crop_image_menu_rotate_left">Rotate counter clockwise</string>
+    <string name="crop_image_menu_rotate_right">Rotate</string>
+    <string name="crop_image_menu_crop">Crop</string>
+    <string name="crop_image_menu_flip">Flip</string>
+    <string name="crop_image_menu_flip_horizontally">Flip horizontally</string>
+    <string name="crop_image_menu_flip_vertically">Flip vertically</string>
+    <string name="crop_image_activity_title"></string>
+</resources>

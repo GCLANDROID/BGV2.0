@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="320dp"
+    android:layout_height="320dp"
+    android:layout_gravity="center"
+    android:fitsSystemWindows="true">
+
+    <FrameLayout
+        android:layout_width="320dp"
+        android:layout_height="270dp">
+
+        <LinearLayout
+            android:layout_width="320dp"
+            android:layout_height="200dp"
+            android:layout_marginTop="35dp"
+            android:background="@drawable/lldesign"
+            android:orientation="vertical">
+
+            <TextView
+
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="100dp"
+                android:text="Thank you for your valuable feedback"
+                android:textColor="@color/textcolor1"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:layout_gravity="center"
+                android:id="@+id/llOk"
+                android:layout_width="200dp"
+                android:layout_height="40dp"
+                android:layout_marginTop="15dp"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:background="@color/colorPrimary">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="13sp"
+                    android:textColor="@android:color/white"
+                    android:text="OK"/>
+
+
+            </LinearLayout>
+
+
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="320dp"
+            android:layout_height="70dp"
+            android:background="#03060606"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:src="@drawable/successicon" />
+        </LinearLayout>
+    </FrameLayout>
+
+</LinearLayout>

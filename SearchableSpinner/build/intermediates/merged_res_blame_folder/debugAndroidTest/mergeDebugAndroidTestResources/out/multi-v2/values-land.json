@@ -1,0 +1,38 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.androidbuts.multispinnerfilter.test.SearchableSpinner-mergeDebugAndroidTestResources-10:/values-land/values-land.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\sysdev_prabir.GENIUS\\.gradle\\caches\\transforms-4\\a563545be794f31eae38cac108f81ae4\\transformed\\material-1.0.0\\res\\values-land\\values-land.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "5",
+                        "endColumns": "10",
+                        "endOffsets": "222"
+                    },
+                    "to": {
+                        "startLines": "5",
+                        "startColumns": "4",
+                        "startOffsets": "264",
+                        "endLines": "8",
+                        "endColumns": "10",
+                        "endOffsets": "431"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\sysdev_prabir.GENIUS\\.gradle\\caches\\transforms-4\\168b3ecf8d1f0239e27f6ffe44f4217e\\transformed\\appcompat-1.0.0\\res\\values-land\\values-land.xml",
+                    "from": {
+                        "startLines": "2,3,4",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,125,196",
+                        "endColumns": "69,70,67",
+                        "endOffsets": "120,191,259"
+                    }
+                }
+            ]
+        }
+    ]
+}

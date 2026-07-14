@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activity.AddCaseActivity"
+    android:fitsSystemWindows="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="?android:actionBarSize"
+            android:orientation="horizontal"
+            android:background="@drawable/gradientcolor">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0.5"
+                android:paddingLeft="10dp">
+
+                <ImageView
+                    android:id="@+id/imgBack"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_back"
+                    android:visibility="visible" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ADD NEW CASE"
+                    android:textSize="16sp"
+                    android:textColor="@android:color/white"
+                    />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0.5"
+                android:gravity="right"
+                android:paddingRight="10dp">
+
+                <ImageView
+                    android:id="@+id/imgHome"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_home" />
+            </LinearLayout>
+
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:layout_margin="5dp">
+            //clint name
+            <TextView
+                android:layout_marginTop="5dp"
+                android:id="@+id/tvClinetName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textColor="@android:color/black"
+                android:singleLine="true"/>
+            <LinearLayout
+                android:layout_marginTop="10dp"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/lldesign4">
+                <Spinner
+                    android:id="@+id/spClintName"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"></Spinner>
+
+            </LinearLayout>
+
+            //clint email
+            <TextView
+
+                android:layout_marginTop="15dp"
+                android:id="@+id/tvClinetEmail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textColor="@android:color/black"
+                android:singleLine="true"/>
+            <LinearLayout
+                android:layout_marginTop="10dp"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/lldesign4">
+                <EditText
+                    android:id="@+id/etClintEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@null"
+                    android:hint="For multiple email use comma (,)"
+                    android:textSize="12sp"
+                    android:paddingLeft="5dp"
+                    android:textColor="@android:color/black"
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1"></EditText>
+
+            </LinearLayout>
+
+            //candidate name
+
+            <TextView
+
+                android:layout_marginTop="15dp"
+                android:id="@+id/tvCandidateName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textColor="@android:color/black"
+                android:singleLine="true"/>
+            <LinearLayout
+                android:layout_marginTop="10dp"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/lldesign4">
+                <EditText
+                    android:id="@+id/etCanName"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@null"
+                    android:textSize="12sp"
+                    android:paddingLeft="5dp"
+                    android:textColor="@android:color/black"
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1"></EditText>
+
+            </LinearLayout>
+            <TextView
+                android:text="Note:The candidate,for whom the background verification process will be conducted"
+                android:layout_marginTop="2dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="10sp"
+                android:textColor="@color/reddcolor"
+                android:singleLine="true"/>
+
+            //DOB
+            <TextView
+
+                android:layout_marginTop="15dp"
+                android:id="@+id/tvDOB"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textColor="@android:color/black"
+                android:singleLine="true"/>
+            <LinearLayout
+                android:layout_marginTop="10dp"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/lldesign4">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1">
+                    <TextView
+                        android:paddingLeft="5dp"
+                        android:layout_marginTop="5dp"
+                        android:id="@+id/tvCDOB"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="14sp"
+                        android:textColor="@android:color/black"
+                        android:singleLine="true"/>
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.5"
+                    android:gravity="center">
+                    <ImageView
+                        android:id="@+id/imgCalendar"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/calendar" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            //Phn number
+            <TextView
+
+                android:layout_marginTop="15dp"
+                android:id="@+id/tvPhnNumber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textColor="@android:color/black"
+                android:singleLine="true"/>
+            <LinearLayout
+                android:layout_marginTop="10dp"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/lldesign4">
+                <EditText
+                    android:maxLength="10"
+                    android:id="@+id/etPhn"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@null"
+                    android:textSize="12sp"
+                    android:paddingLeft="5dp"
+                    android:textColor="@android:color/black"
+                    android:inputType="phone"
+                    android:maxLines="1"></EditText>
+
+
+            </LinearLayout>
+            <TextView
+                android:text="Note:Mobile no.should be 10 digits"
+                android:layout_marginTop="2dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="10sp"
+                android:textColor="@color/reddcolor"
+                android:singleLine="true"/>
+
+            //email
+            <TextView
+
+                android:layout_marginTop="15dp"
+                android:id="@+id/tvEmail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textColor="@android:color/black"
+                android:singleLine="true"/>
+            <LinearLayout
+                android:layout_marginTop="10dp"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/lldesign4">
+                <EditText
+                    android:id="@+id/etEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@null"
+                    android:textSize="12sp"
+                    android:paddingLeft="5dp"
+                    android:textColor="@android:color/black"
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1"></EditText>
+
+            </LinearLayout>
+
+            //father
+
+            <TextView
+
+                android:layout_marginTop="15dp"
+                android:id="@+id/tvFatherName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textColor="@android:color/black"
+                android:singleLine="true"/>
+            <LinearLayout
+                android:layout_marginTop="10dp"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/lldesign4">
+                <EditText
+
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@null"
+                    android:textSize="12sp"
+                    android:paddingLeft="5dp"
+                    android:textColor="@android:color/black"
+                    android:id="@+id/etFatherName"
+                    android:maxLines="1"></EditText>
+
+            </LinearLayout>
+
+            //emp id
+            <TextView
+
+                android:layout_marginTop="15dp"
+                android:text="Employee ID:"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textColor="@android:color/black"
+                android:singleLine="true"/>
+            <LinearLayout
+                android:layout_marginTop="10dp"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/lldesign4">
+                <EditText
+                    android:id="@+id/etEmpId"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@null"
+                    android:textSize="12sp"
+                    android:paddingLeft="5dp"
+                    android:textColor="@android:color/black"
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1"></EditText>
+
+            </LinearLayout>
+
+            //remarks
+            <TextView
+
+                android:layout_marginTop="15dp"
+                android:text="Remarks/Category:"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textColor="@android:color/black"
+                android:singleLine="true"/>
+            <LinearLayout
+                android:layout_marginTop="10dp"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:background="@drawable/lldesign4">
+                <EditText
+                    android:id="@+id/etRemarks"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@null"
+                    android:textSize="12sp"
+                    android:paddingLeft="5dp"
+                    android:textColor="@android:color/black"
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1"></EditText>
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="15dp"
+                >
+                <TextView
+                    android:layout_gravity="center"
+                    android:text="SMS enabled:"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@android:color/black"
+                    android:singleLine="true"/>
+                <LinearLayout
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:gravity="center"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="10dp"
+                    android:background="@drawable/lldesign6">
+                    <ImageView
+                        android:id="@+id/imgTick"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/righttick" />
+                </LinearLayout>
+            </LinearLayout>
+             <FrameLayout
+                 android:layout_width="match_parent"
+                 android:layout_height="wrap_content"
+                 android:layout_marginTop="20dp">
+                 <Button
+                     android:id="@+id/btnCIF"
+                     android:layout_width="match_parent"
+                     android:layout_height="50dp"
+                     android:layout_marginBottom="20dp"
+                     android:background="@drawable/gradientcolor1"
+                     android:text="Go for CIF Entry"
+                     android:textColor="@android:color/white"></Button>
+                 <LinearLayout
+                     android:background="@drawable/lldesign12"
+                     android:visibility="gone"
+                     android:id="@+id/llPD"
+                     android:layout_width="40dp"
+                     android:layout_height="40dp"
+                     android:layout_gravity="center"
+                     android:gravity="center">
+                     <ProgressBar
+                         android:layout_width="20dp"
+                         android:layout_height="20dp"
+                         ></ProgressBar>
+
+                 </LinearLayout>
+             </FrameLayout>
+
+
+
+
+
+
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+
+
+
+
+</ScrollView>

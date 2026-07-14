@@ -1,0 +1,1027 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:fitsSystemWindows="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".activity.EducationalInformation"
+        android:orientation="vertical">
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <LinearLayout
+                android:id="@+id/llData"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="?android:actionBarSize"
+                    android:orientation="horizontal"
+                    android:background="@drawable/gradientcolor4">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.5"
+                        android:paddingLeft="10dp">
+
+                        <ImageView
+                            android:id="@+id/imgBack"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_back"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center">
+
+                        <TextView
+                            android:id="@+id/tvAddress"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Education Information"
+                            android:textAllCaps="true"
+                            android:textSize="14sp"
+                            android:textColor="@android:color/white"
+                            />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.5"
+                        android:gravity="right"
+                        android:paddingRight="10dp">
+
+                        <ImageView
+                            android:id="@+id/imgHome"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_home"
+                            android:visibility="visible"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="15dp">
+                        <TextView
+                            android:layout_margin="10dp"
+                            android:id="@+id/tvReset"
+                            android:background="@color/red"
+                            android:textColor="@color/white"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="10dp"
+                            android:paddingRight="20dp"
+                            android:paddingLeft="20dp"
+                            android:gravity="right"
+                            android:textStyle="bold"
+                            android:textSize="16sp"
+                            android:visibility="gone"
+                            android:text="REST CIF FORM"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="right"></TextView>
+                        <LinearLayout
+                            android:id="@+id/llStepProgress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp">
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_weight="1"
+                                android:gravity="center">
+                                <LinearLayout
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:background="@drawable/ovaldesign"
+                                    android:gravity="center"
+                                    android:backgroundTint="@color/green">
+                                    <ImageView
+                                        android:layout_width="20dp"
+                                        android:layout_height="20dp"
+                                        android:src="@drawable/ic_tick"></ImageView>
+
+
+                                </LinearLayout>
+                                <TextView
+                                    android:textAlignment="center"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="@color/black"
+                                    android:textSize="10sp"
+                                    android:text="Personal Information"></TextView>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/llEducation"
+                                android:layout_weight="1"
+                                >
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="1dp"
+                                    android:background="@color/blue"
+                                    android:layout_gravity="center"></View>
+                                <LinearLayout
+                                    android:gravity="center"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+                                    <LinearLayout
+                                        android:layout_width="30dp"
+                                        android:layout_height="30dp"
+                                        android:background="@drawable/ovaldesign"
+                                        android:gravity="center"
+                                        >
+                                        <pl.droidsonroids.gif.GifImageView
+                                            android:layout_width="20dp"
+                                            android:layout_height="20dp"
+                                            android:src="@drawable/currentloading"></pl.droidsonroids.gif.GifImageView>
+
+
+                                    </LinearLayout>
+                                    <TextView
+                                        android:textAlignment="center"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/black"
+                                        android:textSize="10sp"
+                                        android:text="Education Information"></TextView>
+                                </LinearLayout>
+
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/lLEmployer"
+                                android:layout_weight="1"
+                                >
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="1dp"
+                                    android:background="@color/blue"
+                                    android:layout_gravity="center"></View>
+                                <LinearLayout
+                                    android:gravity="center"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+                                    <LinearLayout
+                                        android:layout_width="30dp"
+                                        android:layout_height="30dp"
+                                        android:background="@drawable/ovaldesign"
+                                        android:gravity="center"
+                                        android:backgroundTint="@color/gray">
+
+
+                                    </LinearLayout>
+                                    <TextView
+                                        android:textAlignment="center"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/black"
+                                        android:textSize="10sp"
+                                        android:text="Employer Information"></TextView>
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/llRefernce"
+                                android:layout_weight="1"
+                                >
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="1dp"
+                                    android:background="@color/blue"
+                                    android:layout_gravity="center"></View>
+                                <LinearLayout
+                                    android:gravity="center"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+                                    <LinearLayout
+                                        android:layout_width="30dp"
+                                        android:layout_height="30dp"
+                                        android:background="@drawable/ovaldesign"
+                                        android:gravity="center"
+                                        android:backgroundTint="@color/gray">
+
+
+                                    </LinearLayout>
+                                    <TextView
+                                        android:textAlignment="center"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/black"
+                                        android:textSize="10sp"
+                                        android:text="Reference Information"></TextView>
+                                </LinearLayout>
+
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                >
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="1dp"
+                                    android:background="@color/blue"
+                                    android:layout_gravity="center"></View>
+                                <LinearLayout
+                                    android:gravity="center"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+                                    <LinearLayout
+                                        android:layout_width="30dp"
+                                        android:layout_height="30dp"
+                                        android:background="@drawable/ovaldesign"
+                                        android:gravity="center"
+                                        android:backgroundTint="@color/gray">
+
+
+                                    </LinearLayout>
+                                    <TextView
+                                        android:textAlignment="center"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/black"
+                                        android:textSize="10sp"
+                                        android:text="Documents"></TextView>
+                                </LinearLayout>
+
+                            </LinearLayout>
+                        </LinearLayout>
+                        <LinearLayout
+                            android:visibility="gone"
+                            android:id="@+id/llStepEdit"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp">
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_weight="1"
+                                android:gravity="center">
+                                <LinearLayout
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:background="@drawable/ovaldesign"
+                                    android:gravity="center"
+                                    android:backgroundTint="@color/green">
+                                    <ImageView
+                                        android:layout_width="20dp"
+                                        android:layout_height="20dp"
+                                        android:src="@drawable/ic_tick"></ImageView>
+
+
+                                </LinearLayout>
+
+                                <TextView
+                                    android:textAlignment="center"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="@color/black"
+                                    android:textSize="10sp"
+                                    android:text="Personal imformation"></TextView>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/llEditEducation"
+                                android:layout_weight="1"
+                                >
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="1dp"
+                                    android:background="@color/blue"
+                                    android:layout_gravity="center"></View>
+                                <LinearLayout
+                                    android:gravity="center"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+                                    <LinearLayout
+                                        android:layout_width="30dp"
+                                        android:layout_height="30dp"
+                                        android:background="@drawable/ovaldesign"
+                                        android:gravity="center"
+                                        >
+                                        <ImageView
+                                            android:layout_width="20dp"
+                                            android:layout_height="20dp"
+                                            android:src="@drawable/pencil"
+                                            android:tint="@color/white"></ImageView>
+
+
+                                    </LinearLayout>
+
+                                    <TextView
+                                        android:textAlignment="center"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/black"
+                                        android:textSize="10sp"
+                                        android:text="Education imformation"></TextView>
+                                </LinearLayout>
+
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/lLEditEmployer"
+                                android:layout_weight="1"
+                                >
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="1dp"
+                                    android:background="@color/blue"
+                                    android:layout_gravity="center"></View>
+                                <LinearLayout
+                                    android:gravity="center"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+                                    <LinearLayout
+                                        android:layout_width="30dp"
+                                        android:layout_height="30dp"
+                                        android:background="@drawable/ovaldesign"
+                                        android:gravity="center"
+                                        android:backgroundTint="@color/green">
+                                        <ImageView
+                                            android:layout_width="20dp"
+                                            android:layout_height="20dp"
+                                            android:src="@drawable/ic_tick"></ImageView>
+
+
+                                    </LinearLayout>
+                                    <TextView
+                                        android:textAlignment="center"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/black"
+                                        android:textSize="10sp"
+                                        android:text="Employer imformation"></TextView>
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/llEditRefernce"
+                                android:layout_weight="1"
+                                >
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="1dp"
+                                    android:background="@color/blue"
+                                    android:layout_gravity="center"></View>
+                                <LinearLayout
+                                    android:gravity="center"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+                                    <LinearLayout
+                                        android:layout_width="30dp"
+                                        android:layout_height="30dp"
+                                        android:background="@drawable/ovaldesign"
+                                        android:gravity="center"
+                                        android:backgroundTint="@color/green">
+                                        <ImageView
+                                            android:layout_width="20dp"
+                                            android:layout_height="20dp"
+                                            android:src="@drawable/ic_tick"></ImageView>
+
+
+                                    </LinearLayout>
+                                    <TextView
+                                        android:textAlignment="center"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/black"
+                                        android:textSize="10sp"
+                                        android:text="Reference imformation"></TextView>
+                                </LinearLayout>
+
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                >
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="1dp"
+                                    android:background="@color/blue"
+                                    android:layout_gravity="center"></View>
+                                <LinearLayout
+                                    android:gravity="center"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+                                    <LinearLayout
+                                        android:layout_width="30dp"
+                                        android:layout_height="30dp"
+                                        android:background="@drawable/ovaldesign"
+                                        android:gravity="center"
+                                        android:backgroundTint="@color/green">
+                                        <ImageView
+                                            android:layout_width="20dp"
+                                            android:layout_height="20dp"
+                                            android:src="@drawable/ic_tick"></ImageView>
+
+
+                                    </LinearLayout>
+                                    <TextView
+                                        android:textAlignment="center"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/black"
+                                        android:textSize="10sp"
+                                        android:text="Documents"></TextView>
+                                </LinearLayout>
+
+                            </LinearLayout>
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="12sp"
+                                android:textColor="@color/red"
+                                android:text="* Fields are mandatory"
+                                />
+
+                        </LinearLayout>
+                        <LinearLayout
+                            android:visibility="visible"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/llAdded"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:id="@+id/educationaddededucationdetails"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="20dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Added Education Details:"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:weightSum="2"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="10dp"
+                                    android:layout_weight="1.9"
+                                    android:id="@+id/educationrecyclername"
+                                    android:background="@drawable/gradientcolor1"
+                                    android:orientation="horizontal">
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1.2">
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center"
+                                            android:text="Exam Passed"
+                                            android:layout_gravity="center"
+                                            android:textColor="@color/white"
+                                            android:textSize="11sp"></TextView>
+                                    </LinearLayout>
+                                    <TextView
+                                        android:layout_width="1dp"
+                                        android:layout_height="50dp"
+                                        android:layout_weight=".01"
+                                        android:background="@color/white"></TextView>
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1.2">
+                                        <TextView
+                                            android:layout_weight="1"
+                                            android:layout_width="0dp"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center"
+                                            android:text="University/Board Name"
+                                            android:layout_gravity="center"
+                                            android:textColor="@color/white"
+                                            android:textSize="11sp"></TextView>
+                                        <View
+                                            android:layout_width="0dp"
+                                            android:layout_height="match_parent"
+                                            android:layout_weight="0.01"></View>
+                                    </LinearLayout>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="0.5">
+
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center"
+                                            android:gravity="center"
+                                            android:text="passing year"
+                                            android:textColor="@color/white"
+                                            android:textSize="11sp"></TextView>
+                                    </LinearLayout>
+                                    <TextView
+                                        android:layout_width="1dp"
+                                        android:layout_height="50dp"
+                                        android:layout_weight=".01"
+                                        android:background="@color/white"></TextView>
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="0.5">
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_gravity="center"
+                                            android:gravity="center"
+                                            android:text="Marks obtained"
+                                            android:textColor="@color/white"
+                                            android:textSize="11sp"></TextView>
+
+                                    </LinearLayout>
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="0.1"
+                                    android:gravity="center"
+                                    android:visibility="invisible">
+                                    <ImageView
+                                        android:layout_width="15dp"
+                                        android:layout_height="15dp"
+                                        android:src="@drawable/pencil"/>
+                                </LinearLayout>
+
+
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+                                <androidx.recyclerview.widget.RecyclerView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    tools:listitem="@layout/education_rowlayout"
+                                    android:id="@+id/education_recycler"></androidx.recyclerview.widget.RecyclerView>
+                            </LinearLayout>
+                        </LinearLayout>
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="14sp"
+                                android:textColor="@color/black"
+                                android:text="Add Your Education Details:"/>
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/gradientcolor1"
+                            android:orientation="horizontal">
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:orientation="horizontal"
+                                android:layout_weight="1.2"
+                                android:gravity="center">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:text="Exam Passed"
+                                    android:layout_gravity="center"
+                                    android:textColor="@color/white"
+                                    android:textSize="11sp"></TextView>
+                                <ImageView
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:src="@drawable/ic_star_red"></ImageView>
+                            </LinearLayout>
+                            <TextView
+                                android:layout_width="1dp"
+                                android:layout_height="50dp"
+                                android:layout_weight=".01"
+                                android:background="@color/white"></TextView>
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:layout_weight="1.2">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:text="University/Board Name"
+                                    android:layout_gravity="center"
+                                    android:textColor="@color/white"
+                                    android:textSize="11sp"></TextView>
+                            </LinearLayout>
+                            <TextView
+                                android:layout_width="1dp"
+                                android:layout_height="50dp"
+                                android:layout_weight=".01"
+                                android:background="@color/white"></TextView>
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+
+                                android:layout_weight="0.5">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:text="passing year"
+                                    android:textColor="@color/white"
+                                    android:textSize="11sp"></TextView>
+                            </LinearLayout>
+                            <TextView
+                                android:layout_width="1dp"
+                                android:layout_height="50dp"
+                                android:layout_weight=".01"
+                                android:background="@color/white"></TextView>
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+
+                                android:layout_weight="0.5">
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:text="@string/Marks_obtained"
+                                    android:textColor="@color/white"
+                                    android:textSize="11sp"/>
+
+                            </LinearLayout>
+
+
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/lldesign4"
+                            android:orientation="horizontal">
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1.2">
+                                <Spinner
+                                    android:layout_width="match_parent"
+                                    android:layout_height="40dp"
+                                    android:id="@+id/education_exam_name_spinner"
+                                    android:layout_margin="2dp"
+                                    android:gravity="center"
+                                    ></Spinner>
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="1dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight=".01"
+                                android:background="@color/black"></LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+
+                                android:layout_weight="1.2">
+                                <EditText
+                                    android:digits="abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                                    android:inputType="text"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="40dp"
+                                    android:id="@+id/education_university_name"
+                                    android:padding="5dp"
+                                    android:layout_margin="2dp"
+                                    android:background="@null"
+                                    android:textSize="11sp"
+                                    android:layout_gravity="center"
+                                    ></EditText>
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="1dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight=".01"
+                                android:background="@color/black"></LinearLayout>
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="0.5"
+                                android:orientation="vertical">
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="40dp"
+                                    android:id="@+id/education_passin_gyear"
+                                    android:padding="5dp"
+                                    android:hint="Select"
+                                    android:textSize="13sp"
+                                    android:inputType="number"
+                                    android:background="@null"
+                                    android:layout_margin="2dp"
+                                    android:gravity="center"
+                                    android:textColor="@color/black"
+                                    android:layout_gravity="center"/>
+
+                                <Spinner
+                                    android:id="@+id/spPassingYear"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height=".1dp"
+                                    android:visibility="invisible"/>
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="1dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight=".01"
+                                android:background="@color/black"></LinearLayout>
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="0.5">
+                                <EditText
+                                    android:layout_width="match_parent"
+                                    android:layout_height="40dp"
+                                    android:id="@+id/education_marks_obtained"
+                                    android:padding="5dp"
+                                    android:inputType="number"
+                                    android:textSize="11sp"
+                                    android:background="@null"
+                                    android:layout_margin="2dp"
+                                    android:layout_gravity="center"
+                                    android:maxLength="3"
+                                    ></EditText>
+                            </LinearLayout>
+
+
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:text="Please upload the documents:"
+                                android:textColor="@color/black"
+                                android:textSize="14sp"></TextView>
+
+                            <ImageView
+                                android:layout_width="10dp"
+                                android:layout_height="10dp"
+                                android:src="@drawable/ic_baseline_star_24"></ImageView>
+                        </LinearLayout>
+
+
+                        <LinearLayout
+                            android:layout_marginTop="20dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:text="Document 1 :Marksheet"
+                                android:textColor="@color/black"></TextView>
+
+                            <ImageView
+                                android:layout_width="10dp"
+                                android:layout_height="10dp"
+                                android:src="@drawable/ic_baseline_star_24"></ImageView>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:layout_marginRight="20dp">
+
+
+
+
+
+                            <ImageView
+                                android:id="@+id/imgMarksheet"
+                                android:layout_width="0dp"
+                                android:layout_height="40dp"
+                                android:layout_weight="0.5"
+                                android:src="@drawable/attach"></ImageView>
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="0.5">
+                                <ImageView
+                                    android:src="@drawable/blankimage"
+                                    android:id="@+id/imgMarksheetPic"
+                                    android:layout_width="50dp"
+                                    android:layout_height="50dp"/>
+                            </LinearLayout>
+
+
+                        </LinearLayout>
+
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:layout_marginRight="20dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:text="Document 2:Certificate "
+                                android:textColor="@color/black"></TextView>
+                            <ImageView
+                                android:layout_width="10dp"
+                                android:layout_height="10dp"
+                                android:src="@drawable/ic_baseline_star_24"></ImageView>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:layout_marginRight="20dp">
+
+
+                            <ImageView
+                                android:id="@+id/imgCertificate"
+                                android:layout_width="0dp"
+                                android:layout_height="40dp"
+                                android:layout_weight="0.5"
+                                android:src="@drawable/attach"/>
+
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="0.5">
+                                <ImageView
+                                    android:src="@drawable/blankimage"
+                                    android:id="@+id/imgCertificatePic"
+                                    android:layout_width="50dp"
+                                    android:layout_height="50dp"/>
+                            </LinearLayout>
+
+
+
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:weightSum="3"
+                            android:layout_marginRight="20dp"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:layout_width="70dp"
+                                android:layout_height="40dp"
+                                android:gravity="center"
+                                android:layout_weight="1.5"
+                                ></TextView>
+
+                            <Button
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:id="@+id/education_part_submit_button"
+                                android:padding="5dp"
+                                android:textColor="@color/white"
+                                android:text="Submit And Add New"
+                                android:layout_gravity="center"
+                                android:background="@drawable/gradientcolor4"
+                                android:gravity="center"
+                                android:layout_margin="5dp"
+                                android:layout_weight="1.5"
+                                ></Button>
+
+
+                        </LinearLayout>
+
+
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="20dp"
+                            >
+                            <Button
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:text="SAVE"
+                                android:id="@+id/educationsubmit"
+                                android:textColor="@color/white"
+                                android:background="@drawable/gradientcolor1"
+                                ></Button>
+                        </LinearLayout>
+                    </LinearLayout>
+                </ScrollView>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_gravity="bottom"
+                android:background="@drawable/gradientcolor5"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center|bottom"
+                android:id="@+id/llStep"
+                android:visibility="visible"
+                android:paddingBottom="40dp">
+                <pl.droidsonroids.gif.GifImageView
+                    android:layout_width="200dp"
+                    android:layout_height="200dp"
+                    android:src="@drawable/giphy"></pl.droidsonroids.gif.GifImageView>
+                <TextView
+                    android:layout_margin="20dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="18sp"
+                    android:textColor="@color/white"
+                    android:text="You're doing superb! Let's fill in your educational details.
+Please provide accurate information about your academic background to proceed smoothly."
+                    android:textAlignment="center"></TextView>
+                <ProgressBar
+                    android:id="@+id/progressBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:indeterminate="false"
+                    android:max="10"
+                    android:minHeight="30dp"
+                    android:minWidth="200dp"
+                    android:progress="0"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentRight="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_alignParentLeft="true"
+                    android:layout_alignParentStart="true" />
+            </LinearLayout>
+        </FrameLayout>
+
+    </LinearLayout>
+</layout>

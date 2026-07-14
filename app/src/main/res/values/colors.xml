@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#001B17</color>
+    <color name="colorPrimaryDark">#0F5766</color>
+    <color name="colorAccent">#193E8C</color>
+    <color name="redcolor">#D81B60</color>
+    <color name="violetcolor">#4e1880</color>
+    <color name="barcolor">#78babf</color>
+    <color name="reddcolor">#d40804</color>
+    <color name="greyclor">#b4b3b3</color>
+    <color name="textcolor1">#7b02ec</color>
+    <color name="textcolor2">#90b7ba</color>
+    <color name="textcolor3">#2ca5ba</color>
+    <color name="green">#54D90C</color>
+    <array name="array_dot_active">
+        <item>@color/dot_light_screen1</item>
+        <item>@color/dot_light_screen2</item>
+        <item>@color/dot_light_screen3</item>
+        <item>@color/dot_light_screen4</item>
+
+
+
+    </array>
+    <array name="array_dot_inactive">
+        <item>@color/dot_dark_screen1</item>
+        <item>@color/dot_dark_screen2</item>
+        <item>@color/dot_dark_screen3</item>
+        <item>@color/dot_dark_screen4</item>
+
+
+    </array>
+    <color name="dot_dark_screen1">#FFFEFE</color>
+    <color name="dot_dark_screen2">#FFFEFE</color>
+    <color name="dot_dark_screen3">#FFFEFE</color>
+    <color name="dot_dark_screen4">#FFFEFE</color>
+
+
+    <color name="dot_light_screen1">#A19E9E</color>
+    <color name="dot_light_screen2">#A19E9E</color>
+    <color name="dot_light_screen3">#A19E9E</color>
+    <color name="dot_light_screen4">#A19E9E</color>
+
+
+    <color name="ColorPrimary">#29CA97</color>
+    <color name="ColorPrimaryDark">#06ACE4</color>
+
+    <color name="list_background">#06ACE4</color>
+    <color name="blue">#1589FF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <color name="gray">#D1D0CE</color>
+    <color name="background_color">#E1E2E2</color>
+
+
+    <color name="primary">#3f51b5</color>
+    <color name="primary_pressed">#E1E2E2</color>
+    <color name="primary_dark">#303f9f</color>
+    <color name="ripple">#F06292</color>
+    <color name="red">#FF0000</color>
+    <color name="cyan">#00FFFF</color>
+    <color name="lightBlue">#ADD8E6</color>
+
+    <color name="text_color">#686868</color>
+    <color name="android_text_color">#747474</color>
+    <color name="app_topbar_color">#AAAAAA</color>
+
+    <color name="list_even">#AAAAAA</color>
+    <color name="list_odd">#E1E2E2</color>
+    <color name="list_selected">#455FB6</color>
+    <color name="list_header">#99979C</color>
+
+    <color name="stroke_border">#D7D7D7</color>
+    <!-- FF5722, E64A19-->
+
+    <color name="penRoyalBlue">#4169e1</color>
+    <color name="blue_1">#6fe5ef</color>
+    <color name="text_color_5">#616060</color>
+    <color name="hint_color">#8898AA</color>
+    <color name="background_color_1">#0A1929</color>
+    <color name="green_1">#4CAF50</color>
+    <color name="purple">#9C27B0</color>
+</resources>

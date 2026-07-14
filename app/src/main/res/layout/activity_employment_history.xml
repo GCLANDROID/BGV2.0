@@ -1,0 +1,2592 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".activity.EmploymentHistory"
+        android:orientation="vertical">
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:id="@+id/llData">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="?android:actionBarSize"
+                    android:orientation="horizontal"
+                    android:background="@drawable/gradientcolor4"
+                    >
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.5"
+                        android:paddingLeft="10dp">
+
+                        <ImageView
+                            android:id="@+id/imgBack"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_back"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center">
+
+                        <TextView
+                            android:id="@+id/tvAddress"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Employer Information"
+                            android:textAllCaps="true"
+                            android:textSize="14sp"
+                            android:textColor="@android:color/white"
+                            />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.5"
+                        android:gravity="right"
+                        android:paddingRight="10dp">
+
+                        <ImageView
+                            android:id="@+id/imgHome"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_home"
+                            android:visibility="visible"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/llStepProgress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp">
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_weight="1"
+                        android:gravity="center">
+                        <LinearLayout
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:background="@drawable/ovaldesign"
+                            android:gravity="center"
+                            android:backgroundTint="@color/green">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_tick"></ImageView>
+
+
+                        </LinearLayout>
+                        <TextView
+                            android:textAlignment="center"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/black"
+                            android:textSize="10sp"
+                            android:text="Personal Information"></TextView>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/llEducation"
+                        android:layout_weight="1"
+                        >
+                        <View
+                            android:layout_width="10dp"
+                            android:layout_height="1dp"
+                            android:background="@color/blue"
+                            android:layout_gravity="center"></View>
+                        <LinearLayout
+                            android:gravity="center"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+                            <LinearLayout
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:background="@drawable/ovaldesign"
+                                android:gravity="center"
+                                android:backgroundTint="@color/green">
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:src="@drawable/ic_tick"></ImageView>
+
+
+
+                            </LinearLayout>
+                            <TextView
+                                android:textAlignment="center"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/black"
+                                android:textSize="10sp"
+                                android:text="Education Information"></TextView>
+                        </LinearLayout>
+
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/lLEmployer"
+                        android:layout_weight="1"
+                        >
+                        <View
+                            android:layout_width="10dp"
+                            android:layout_height="1dp"
+                            android:background="@color/blue"
+                            android:layout_gravity="center"></View>
+                        <LinearLayout
+                            android:gravity="center"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+                            <LinearLayout
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:background="@drawable/ovaldesign"
+                                android:gravity="center"
+                                >
+                                <pl.droidsonroids.gif.GifImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:src="@drawable/currentloading"></pl.droidsonroids.gif.GifImageView>
+
+                            </LinearLayout>
+                            <TextView
+                                android:textAlignment="center"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/black"
+                                android:textSize="10sp"
+                                android:text="Employer Information"></TextView>
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/llRefernce"
+                        android:layout_weight="1"
+                        >
+                        <View
+                            android:layout_width="10dp"
+                            android:layout_height="1dp"
+                            android:background="@color/blue"
+                            android:layout_gravity="center"></View>
+                        <LinearLayout
+                            android:gravity="center"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+                            <LinearLayout
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:background="@drawable/ovaldesign"
+                                android:gravity="center"
+                                android:backgroundTint="@color/gray">
+
+
+                            </LinearLayout>
+                            <TextView
+                                android:textAlignment="center"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/black"
+                                android:textSize="10sp"
+                                android:text="Reference Information"></TextView>
+                        </LinearLayout>
+
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        >
+                        <View
+                            android:layout_width="10dp"
+                            android:layout_height="1dp"
+                            android:background="@color/blue"
+                            android:layout_gravity="center"></View>
+                        <LinearLayout
+                            android:gravity="center"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+                            <LinearLayout
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:background="@drawable/ovaldesign"
+                                android:gravity="center"
+                                android:backgroundTint="@color/gray">
+
+
+                            </LinearLayout>
+                            <TextView
+                                android:textAlignment="center"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/black"
+                                android:textSize="10sp"
+                                android:text="Documents"></TextView>
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout
+                    android:visibility="gone"
+                    android:id="@+id/llStepEdit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp">
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_weight="1"
+                        android:gravity="center">
+                        <LinearLayout
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:background="@drawable/ovaldesign"
+                            android:gravity="center"
+                            android:backgroundTint="@color/green">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_tick"></ImageView>
+
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:textAlignment="center"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/black"
+                            android:textSize="10sp"
+                            android:text="Personal imformation"></TextView>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/llEditEducation"
+                        android:layout_weight="1"
+                        >
+                        <View
+                            android:layout_width="10dp"
+                            android:layout_height="1dp"
+                            android:background="@color/blue"
+                            android:layout_gravity="center"></View>
+                        <LinearLayout
+                            android:gravity="center"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:background="@drawable/ovaldesign"
+                                android:gravity="center"
+                                android:backgroundTint="@color/green">
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:src="@drawable/ic_tick"></ImageView>
+
+
+                            </LinearLayout>
+                            <TextView
+                                android:textAlignment="center"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/black"
+                                android:textSize="10sp"
+                                android:text="Education imformation"></TextView>
+                        </LinearLayout>
+
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/lLEditEmployer"
+                        android:layout_weight="1"
+                        >
+                        <View
+                            android:layout_width="10dp"
+                            android:layout_height="1dp"
+                            android:background="@color/blue"
+                            android:layout_gravity="center"></View>
+                        <LinearLayout
+                            android:gravity="center"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+                            <LinearLayout
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:background="@drawable/ovaldesign"
+                                android:gravity="center"
+                                >
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:src="@drawable/pencil"
+                                    android:tint="@color/white"></ImageView>
+
+
+                            </LinearLayout>
+                            <TextView
+                                android:textAlignment="center"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/black"
+                                android:textSize="10sp"
+                                android:text="Employer imformation"></TextView>
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/llEditRefernce"
+                        android:layout_weight="1"
+                        >
+                        <View
+                            android:layout_width="10dp"
+                            android:layout_height="1dp"
+                            android:background="@color/blue"
+                            android:layout_gravity="center"></View>
+                        <LinearLayout
+                            android:gravity="center"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+                            <LinearLayout
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:background="@drawable/ovaldesign"
+                                android:gravity="center"
+                                android:backgroundTint="@color/green">
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:src="@drawable/ic_tick"></ImageView>
+
+
+                            </LinearLayout>
+                            <TextView
+                                android:textAlignment="center"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/black"
+                                android:textSize="10sp"
+                                android:text="Reference imformation"></TextView>
+                        </LinearLayout>
+
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        >
+                        <View
+                            android:layout_width="10dp"
+                            android:layout_height="1dp"
+                            android:background="@color/blue"
+                            android:layout_gravity="center"></View>
+                        <LinearLayout
+                            android:gravity="center"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+                            <LinearLayout
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:background="@drawable/ovaldesign"
+                                android:gravity="center"
+                                android:backgroundTint="@color/green">
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:src="@drawable/ic_tick"></ImageView>
+
+
+                            </LinearLayout>
+                            <TextView
+                                android:textAlignment="center"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/black"
+                                android:textSize="10sp"
+                                android:text="Documents"></TextView>
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </LinearLayout>
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="15dp">
+
+                        <TextView
+                            android:id="@+id/tvReset"
+                            android:background="@color/red"
+                            android:textColor="@color/white"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="10dp"
+                            android:paddingRight="20dp"
+                            android:paddingLeft="20dp"
+                            android:gravity="right"
+                            android:textStyle="bold"
+                            android:textSize="16sp"
+                            android:text="REST CIF FORM"
+                            android:visibility="gone"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="right"/>
+
+
+                        <LinearLayout
+                            android:id="@+id/llPreviously"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="* Employer details were added previously."
+                                android:textColor="@color/red"
+                                android:textSize="14sp"
+                                android:layout_marginTop="20dp"/>
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:weightSum="2">
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="10dp"
+                                    android:background="@drawable/gradientcolor1"
+                                    android:orientation="horizontal"
+                                    android:layout_weight="1.9"
+                                    android:weightSum="3">
+
+                                    <TextView
+                                        android:layout_width="68dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="center"
+                                        android:layout_weight="1"
+                                        android:gravity="center"
+                                        android:text="Employer name"
+                                        android:textColor="@color/white"
+                                        android:textSize="14sp"/>
+
+                                    <TextView
+                                        android:layout_width="1dp"
+                                        android:layout_height="50dp"
+                                        android:background="@color/white"/>
+
+                                    <TextView
+                                        android:layout_width="68dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="center"
+                                        android:layout_weight="1"
+                                        android:gravity="center"
+                                        android:text="Location of Posting"
+                                        android:textColor="@color/white"
+                                        android:textSize="14sp"/>
+
+                                    <TextView
+                                        android:layout_width="1dp"
+                                        android:layout_height="50dp"
+                                        android:background="@color/white"/>
+
+                                    <TextView
+                                        android:layout_width="70dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="center"
+                                        android:layout_weight="1"
+                                        android:gravity="center"
+                                        android:text="Contact No."
+                                        android:textColor="@color/white"
+                                        android:textSize="14sp"/>
+                                </LinearLayout>
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="match_parent"
+                                    android:src="@drawable/edit"
+                                    android:layout_marginStart="10dp"
+                                    android:visibility="invisible"
+                                    android:layout_weight=".1"/>
+
+                            </LinearLayout>
+
+                            <androidx.core.widget.NestedScrollView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
+                                    <androidx.recyclerview.widget.RecyclerView
+                                        android:id="@+id/rvEmpView"
+                                        tools:listitem="@layout/employee_previous_details_item"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"/>
+                                </LinearLayout>
+
+                            </androidx.core.widget.NestedScrollView>
+                        </LinearLayout>
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="* Fields are mandatory"
+                                android:textColor="@color/red"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+
+
+
+                        <LinearLayout
+                            android:visibility="gone"
+                            android:layout_marginTop="15dp"
+                            android:id="@+id/llCurrentClick"
+                            android:layout_width="match_parent"
+                            android:layout_height="40dp"
+                            android:background="@drawable/gradientcolor"
+                            android:padding="10dp">
+                            <TextView
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/white"
+                                android:textSize="14sp"
+                                android:text="Current  Employer Details (Mandatory)"></TextView>
+                            <ImageView
+                                android:layout_gravity="center"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/forward"></ImageView>
+                        </LinearLayout>
+                        <LinearLayout
+                            android:id="@+id/llCurrent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="visible">
+
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+
+                                android:layout_marginTop="10dp"
+                                android:background="@drawable/gradientcolor1"
+                                android:orientation="horizontal"
+                                android:weightSum="3">
+
+                                <TextView
+                                    android:layout_width="68dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Employer name"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="1dp"
+                                    android:layout_height="50dp"
+                                    android:background="@color/white"></TextView>
+
+                                <TextView
+                                    android:layout_width="68dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Location of Posting"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="1dp"
+                                    android:layout_height="50dp"
+                                    android:background="@color/white"></TextView>
+
+                                <TextView
+                                    android:layout_width="70dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Contact No."
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal"
+                                android:weightSum="3.02">
+
+
+
+                                <EditText
+                                    android:background="@drawable/lldesign4"
+                                    android:id="@+id/employerhistory_emp_name"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"
+                                    android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789. " ></EditText>
+
+                                <LinearLayout
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"
+                                    android:background="@color/black"></LinearLayout>
+
+                                <EditText
+                                    android:background="@drawable/lldesign4"
+                                    android:id="@+id/employerhostory_emp_locationofposting"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"
+                                    android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789. "></EditText>
+
+                                <LinearLayout
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"
+                                    android:background="@color/black"></LinearLayout>
+
+                                <EditText
+                                    android:background="@drawable/lldesign4"
+                                    android:id="@+id/employmenthistory_emp_currentcontactnumber"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:inputType="number"
+                                    android:maxLength="10"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></EditText>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:background="@drawable/gradientcolor1"
+                                android:orientation="horizontal"
+                                android:weightSum="3">
+
+                                <TextView
+                                    android:layout_width="68dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Employee Code"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="1dp"
+                                    android:layout_height="50dp"
+                                    android:background="@color/white"></TextView>
+
+                                <TextView
+                                    android:layout_width="68dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Designation"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="1dp"
+                                    android:layout_height="50dp"
+                                    android:background="@color/white"></TextView>
+
+                                <TextView
+                                    android:layout_width="70dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Department/Division/Project"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+
+                            </LinearLayout>
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal"
+                                android:weightSum="3.02">
+
+                                <EditText
+                                    android:background="@drawable/lldesign4"
+                                    android:id="@+id/employerhistory_emp_code"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"
+                                    android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789. " ></EditText>
+
+                                <LinearLayout
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"
+                                    android:background="@color/black"></LinearLayout>
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_desig"
+                                    android:layout_width="70dp"
+                                    android:layout_height="44dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"
+                                    android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789. "></EditText>
+
+                                <LinearLayout
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"
+                                    android:background="@color/black"></LinearLayout>
+
+                                <EditText
+                                    android:background="@drawable/lldesign4"
+                                    android:id="@+id/employerhistory_emp_dept"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"
+                                    android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789. " ></EditText>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="130dp"
+                                    android:layout_height="30dp"
+                                    android:background="@color/white"
+                                    android:text="Was the position "
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"/>
+
+                                <RadioGroup
+                                    android:id="@+id/positionRadioGroup"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+
+                                    <RadioButton
+                                        android:id="@+id/permanentRadioButton"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:buttonTint="@color/black"
+                                        android:text="Permanent" />
+
+                                    <RadioButton
+                                        android:id="@+id/contractualRadioButton"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:buttonTint="@color/black"
+                                        android:text="Contractual" />
+
+                                </RadioGroup>
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="130dp"
+                                    android:layout_height="30dp"
+                                    android:text="Employment Period:"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <ImageView
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:src="@drawable/ic_baseline_star_24"></ImageView>
+
+                                <TextView
+                                    android:layout_width="40dp"
+                                    android:layout_height="30dp"
+                                    android:layout_marginLeft="10dp"
+                                    android:text="D.O.J:"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:id="@+id/empperiodddjtext"
+                                    android:layout_width="80dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_marginLeft="10dp"
+                                    android:background="@drawable/lldesign4"
+                                    android:hint="dd/mm/yy"
+                                    android:padding="2dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></TextView>
+
+                                <ImageView
+                                    android:id="@+id/empperiodddjimg"
+                                    android:layout_width="20dp"
+                                    android:layout_height="30dp"
+                                    android:layout_marginLeft="10dp"
+                                    android:src="@drawable/calendar"></ImageView>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="130dp"
+                                    android:layout_height="30dp"
+                                    android:text=""
+                                    android:textColor="@color/black"
+                                    android:textSize="17sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"></TextView>
+
+                                <TextView
+                                    android:visibility="visible"
+                                    android:layout_width="40dp"
+                                    android:layout_height="30dp"
+                                    android:layout_marginLeft="10dp"
+                                    android:text="D.O.L:"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:visibility="visible"
+                                    android:id="@+id/empperioddoltext"
+                                    android:layout_width="80dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_marginLeft="10dp"
+                                    android:background="@drawable/lldesign4"
+                                    android:hint="dd/mm/yy"
+                                    android:padding="2dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></TextView>
+
+                                <ImageView
+                                    android:visibility="visible"
+                                    android:id="@+id/empperioddolimg"
+                                    android:layout_width="20dp"
+                                    android:layout_height="30dp"
+                                    android:layout_marginLeft="10dp"
+                                    android:src="@drawable/calendar"></ImageView>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="80dp"
+                                    android:layout_height="35dp"
+                                    android:layout_gravity="center"
+                                    android:text="Last CTC drawn(p.a.)"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <ImageView
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:src="@drawable/ic_baseline_star_24"></ImageView>
+
+                                <TextView
+                                    android:layout_width="40dp"
+                                    android:layout_height="30dp"></TextView>
+
+                                <EditText
+
+                                    android:id="@+id/employerhistory_emp_lastctc"
+                                    android:layout_width="180dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/lldesign4"
+                                    android:hint="INR"
+                                    android:inputType="number"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></EditText>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:background="@drawable/gradientcolor1"
+                                android:orientation="horizontal"
+                                android:weightSum="2.01">
+
+                                <TextView
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Reporting Managers Name"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"
+                                    android:background="@color/white"></TextView>
+
+                                <TextView
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text=" Contact No"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal"
+                                android:weightSum="2.01">
+
+                                <EditText
+                                    android:background="@drawable/lldesign4"
+                                    android:id="@+id/employerhistory_emp_reporting_manager"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"
+                                    android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ. "></EditText>
+
+                                <LinearLayout
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"
+                                    android:background="@color/black"></LinearLayout>
+
+                                <EditText
+                                    android:background="@drawable/lldesign4"
+                                    android:id="@+id/employerhistory_emp_reporting_manager_contact_no"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:inputType="number"
+                                    android:maxLength="10"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></EditText>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="70dp"
+                                    android:layout_height="30dp"
+                                    android:layout_gravity="center"
+                                    android:text="E-mail ID:"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <ImageView
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:src="@drawable/ic_baseline_star_24"></ImageView>
+
+                                <TextView
+                                    android:layout_width="50dp"
+                                    android:layout_height="30dp"></TextView>
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_reporting_manager_Email_Id"
+                                    android:layout_width="180dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/lldesign4"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></EditText>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:background="@drawable/gradientcolor1"
+                                android:orientation="horizontal"
+                                android:weightSum="2.01">
+
+                                <TextView
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="HR Name"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"
+                                    android:background="@color/white"></TextView>
+
+                                <TextView
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text=" Contact No"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal"
+                                android:weightSum="2.01">
+
+                                <EditText
+                                    android:background="@drawable/lldesign4"
+                                    android:id="@+id/employerhistory_emp_hr_name"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"
+                                    android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ. "></EditText>
+
+                                <LinearLayout
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"
+                                    android:background="@color/black"></LinearLayout>
+
+                                <EditText
+                                    android:background="@drawable/lldesign4"
+                                    android:id="@+id/employerhistory_emp_contact_no"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:inputType="number"
+                                    android:maxLength="10"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></EditText>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="70dp"
+                                    android:layout_height="30dp"
+                                    android:layout_gravity="center"
+                                    android:text="E-mail ID:"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <ImageView
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:src="@drawable/ic_baseline_star_24"></ImageView>
+
+                                <TextView
+                                    android:layout_width="50dp"
+                                    android:layout_height="30dp"></TextView>
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_Email_Id"
+                                    android:layout_width="180dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/lldesign4"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></EditText>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="130dp"
+                                android:layout_height="30dp"
+                                android:text="UAN Number:"
+                                android:textColor="@color/black"
+                                android:textSize="14sp"/>
+
+                            <EditText
+                                android:id="@+id/empUanNumber"
+                                android:background="@drawable/lldesign4"
+                                android:layout_width="70dp"
+                                android:layout_height="40dp"
+                                android:layout_gravity="center"
+                                android:layout_margin="2dp"
+                                android:layout_weight="1"
+                                android:padding="5dp"
+                                android:textColor="@color/black"
+                                android:textSize="14sp"/>
+
+
+                        </LinearLayout>
+
+
+                        //Previous 1
+                        <LinearLayout
+                            android:visibility="gone"
+                            android:layout_marginTop="15dp"
+                            android:id="@+id/llPrevois1Click"
+                            android:layout_width="match_parent"
+                            android:layout_height="40dp"
+                            android:background="@drawable/gradientcolor"
+                            android:padding="10dp">
+                            <TextView
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/white"
+                                android:textSize="14sp"
+                                android:text="Previous  Employer 1 Details"></TextView>
+                            <ImageView
+                                android:layout_gravity="center"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/forward"></ImageView>
+                        </LinearLayout>
+                        <LinearLayout
+
+                            android:id="@+id/llPrevious1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:background="@drawable/gradientcolor1"
+                                android:orientation="horizontal"
+                                android:weightSum="3">
+
+                                <TextView
+                                    android:layout_width="68dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Employer name"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="1dp"
+                                    android:layout_height="50dp"
+                                    android:background="@color/white"></TextView>
+
+                                <TextView
+                                    android:layout_width="68dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Location of Posting"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="1dp"
+                                    android:layout_height="50dp"
+                                    android:background="@color/white"></TextView>
+
+                                <TextView
+                                    android:layout_width="70dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Contact No."
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal"
+                                android:weightSum="3.02">
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previousfirstemployer"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></EditText>
+
+                                <LinearLayout
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"
+                                    android:background="@color/black"></LinearLayout>
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previoslop1"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></EditText>
+
+                                <LinearLayout
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"
+                                    android:background="@color/black"></LinearLayout>
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previoscn1"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:inputType="number"
+                                    android:maxLength="10"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></EditText>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:background="@drawable/gradientcolor1"
+                                android:orientation="horizontal"
+                                android:weightSum="3">
+
+                                <TextView
+                                    android:layout_width="68dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Employee Code"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="1dp"
+                                    android:layout_height="50dp"
+                                    android:background="@color/white"></TextView>
+
+                                <TextView
+                                    android:layout_width="68dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Designation"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="1dp"
+                                    android:layout_height="50dp"
+                                    android:background="@color/white"></TextView>
+
+                                <TextView
+                                    android:layout_width="70dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Department/Division/Project"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal"
+                                android:weightSum="3.02">
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previosec1"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></EditText>
+
+                                <LinearLayout
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"
+                                    android:background="@color/black"></LinearLayout>
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previosdesig1"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></EditText>
+
+                                <LinearLayout
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"
+                                    android:background="@color/black"></LinearLayout>
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previosdept1"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></EditText>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="130dp"
+                                    android:layout_height="30dp"
+                                    android:text="Was the position "
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <RadioGroup
+                                    android:id="@+id/positionprevious1RadioGroup"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+
+
+                                    <RadioButton
+                                        android:id="@+id/permanent1RadioButton1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:buttonTint="@color/black"
+                                        android:text="Permanent" />
+
+                                    <RadioButton
+                                        android:id="@+id/contractual1RadioButton1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:buttonTint="@color/black"
+                                        android:text="Contractual" />
+                                </RadioGroup>
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="130dp"
+                                    android:layout_height="30dp"
+                                    android:text="Employment Period:"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="40dp"
+                                    android:layout_height="30dp"
+                                    android:layout_marginLeft="10dp"
+                                    android:text="From"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:id="@+id/empperiodddj1text"
+                                    android:layout_width="80dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_marginLeft="10dp"
+                                    android:background="@drawable/lldesign4"
+                                    android:hint="dd/mm/yy"
+                                    android:padding="2dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></TextView>
+
+                                <ImageView
+                                    android:id="@+id/empperiodddj1img"
+                                    android:layout_width="20dp"
+                                    android:layout_height="30dp"
+                                    android:layout_marginLeft="10dp"
+                                    android:src="@drawable/calendar"></ImageView>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="130dp"
+                                    android:layout_height="30dp"
+                                    android:text=""
+                                    android:textColor="@color/black"
+                                    android:textSize="17sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="40dp"
+                                    android:layout_height="30dp"
+                                    android:layout_marginLeft="10dp"
+                                    android:text="To"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:id="@+id/empperioddol1text"
+                                    android:layout_width="80dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_marginLeft="10dp"
+                                    android:background="@drawable/lldesign4"
+                                    android:hint="dd/mm/yy"
+                                    android:padding="2dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></TextView>
+
+                                <ImageView
+                                    android:id="@+id/empperioddol1img"
+                                    android:layout_width="20dp"
+                                    android:layout_height="30dp"
+                                    android:layout_marginLeft="10dp"
+                                    android:src="@drawable/calendar"></ImageView>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="130dp"
+                                    android:layout_height="35dp"
+                                    android:layout_gravity="center"
+                                    android:text="Last CTC drawn(p.a.)"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previoslcd1"
+                                    android:layout_width="180dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/lldesign4"
+                                    android:hint="INR/US$"
+                                    android:inputType="number"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></EditText>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:background="@drawable/gradientcolor1"
+                                android:orientation="horizontal"
+                                android:weightSum="2.01">
+
+                                <TextView
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="HR Name"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"
+                                    android:background="@color/white"></TextView>
+
+                                <TextView
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text=" Contact No"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal"
+                                android:weightSum="2.01">
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previoshrname1"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></EditText>
+
+                                <LinearLayout
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"
+                                    android:background="@color/black"></LinearLayout>
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previoshrcn1"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:inputType="number"
+                                    android:maxLength="10"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></EditText>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="70dp"
+                                    android:layout_height="30dp"
+                                    android:layout_gravity="center"
+                                    android:text="E-mail ID:"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="60dp"
+                                    android:layout_height="30dp"></TextView>
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previoshremail1"
+                                    android:layout_width="180dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/lldesign4"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></EditText>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        //Prevoius 3
+                        <LinearLayout
+                            android:visibility="gone"
+                            android:layout_marginTop="15dp"
+                            android:id="@+id/llPrevois2Click"
+                            android:layout_width="match_parent"
+                            android:layout_height="40dp"
+                            android:background="@drawable/gradientcolor"
+                            android:padding="10dp">
+                            <TextView
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/white"
+                                android:textSize="14sp"
+                                android:text="Previous  Employer 2 Details"></TextView>
+                            <ImageView
+                                android:layout_gravity="center"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/forward"></ImageView>
+                        </LinearLayout>
+                        <LinearLayout
+                            android:visibility="gone"
+                            android:id="@+id/llPrevoius2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:background="@drawable/gradientcolor1"
+                                android:orientation="horizontal"
+                                android:weightSum="3">
+
+                                <TextView
+                                    android:layout_width="68dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Employer name"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="1dp"
+                                    android:layout_height="50dp"
+                                    android:background="@color/white"></TextView>
+
+                                <TextView
+                                    android:layout_width="68dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Location of Posting"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="1dp"
+                                    android:layout_height="50dp"
+                                    android:background="@color/white"></TextView>
+
+                                <TextView
+                                    android:layout_width="70dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Contact No."
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal"
+                                android:weightSum="3.02">
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previosemployer2"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></EditText>
+
+                                <LinearLayout
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"
+                                    android:background="@color/black"></LinearLayout>
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previoslop2"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></EditText>
+
+                                <LinearLayout
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"
+                                    android:background="@color/black"></LinearLayout>
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previoscn2"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:inputType="number"
+                                    android:maxLength="10"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></EditText>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:background="@drawable/gradientcolor1"
+                                android:orientation="horizontal"
+                                android:weightSum="3">
+
+                                <TextView
+                                    android:layout_width="68dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Employee Code"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="1dp"
+                                    android:layout_height="50dp"
+                                    android:background="@color/white"></TextView>
+
+                                <TextView
+                                    android:layout_width="68dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Designation"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="1dp"
+                                    android:layout_height="50dp"
+                                    android:background="@color/white"></TextView>
+
+                                <TextView
+                                    android:layout_width="70dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="Department/Division/Project"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal"
+                                android:weightSum="3.02">
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previosempcode2"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></EditText>
+
+                                <LinearLayout
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"></LinearLayout>
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previosdesig2"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></EditText>
+
+                                <LinearLayout
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"></LinearLayout>
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previosdept2"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></EditText>
+
+                            </LinearLayout>
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="130dp"
+                                    android:layout_height="30dp"
+                                    android:text="Was the position "
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <RadioGroup
+                                    android:id="@+id/positionprevious2RadioGroup"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+
+                                    <RadioButton
+                                        android:id="@+id/permanent2RadioButton2"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:buttonTint="@color/black"
+                                        android:text="Permanent" />
+
+                                    <RadioButton
+                                        android:id="@+id/contractual2RadioButton2"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:buttonTint="@color/black"
+
+                                        android:text="Contractual" />
+                                </RadioGroup>
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="130dp"
+                                    android:layout_height="30dp"
+                                    android:text="Employment Period:"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="40dp"
+                                    android:layout_height="30dp"
+                                    android:layout_marginLeft="10dp"
+                                    android:text="From"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:id="@+id/empperiodddj2text"
+                                    android:layout_width="80dp"
+                                    android:layout_height="30dp"
+                                    android:layout_gravity="center"
+                                    android:layout_marginLeft="10dp"
+                                    android:background="@drawable/lldesign4"
+                                    android:hint="dd/mm/yy"
+                                    android:padding="2dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></TextView>
+
+                                <ImageView
+                                    android:id="@+id/empperiodddj2img"
+                                    android:layout_width="20dp"
+                                    android:layout_height="30dp"
+                                    android:layout_marginLeft="10dp"
+                                    android:src="@drawable/calendar"></ImageView>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="35dp"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="130dp"
+                                    android:layout_height="30dp"
+                                    android:text=""
+                                    android:textColor="@color/black"
+                                    android:textSize="17sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="40dp"
+                                    android:layout_height="30dp"
+                                    android:layout_marginLeft="10dp"
+                                    android:text="To"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:id="@+id/empperioddol2text"
+                                    android:layout_width="80dp"
+                                    android:layout_height="30dp"
+                                    android:layout_gravity="center"
+                                    android:layout_marginLeft="10dp"
+                                    android:background="@drawable/lldesign4"
+                                    android:hint="dd/mm/yy"
+                                    android:padding="2dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></TextView>
+
+                                <ImageView
+                                    android:id="@+id/empperioddol2img"
+                                    android:layout_width="20dp"
+                                    android:layout_height="30dp"
+                                    android:layout_marginLeft="10dp"
+                                    android:src="@drawable/calendar"></ImageView>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="130dp"
+                                    android:layout_height="35dp"
+                                    android:layout_gravity="center"
+                                    android:text="Last CTC drawn(p.a.)"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previoslcd2"
+                                    android:layout_width="180dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/lldesign4"
+                                    android:hint="INR/US$"
+                                    android:inputType="number"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></EditText>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:background="@drawable/gradientcolor1"
+                                android:orientation="horizontal"
+                                android:weightSum="2.01">
+
+                                <TextView
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="HR Name"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"
+                                    android:background="@color/white"></TextView>
+
+                                <TextView
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text=" Contact No"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"></TextView>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal"
+                                android:weightSum="2.01">
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previoshrname2"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></EditText>
+
+                                <LinearLayout
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight=".01"
+                                    android:background="@color/black"></LinearLayout>
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previoshrcn2"
+                                    android:layout_width="70dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_margin="2dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:inputType="number"
+                                    android:maxLength="10"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></EditText>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="70dp"
+                                    android:layout_height="30dp"
+                                    android:layout_gravity="center"
+                                    android:text="E-mail ID:"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <TextView
+                                    android:layout_width="60dp"
+                                    android:layout_height="30dp"></TextView>
+
+                                <EditText
+                                    android:id="@+id/employerhistory_emp_previoshremail2"
+                                    android:layout_width="180dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/lldesign4"
+                                    android:padding="5dp"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"></EditText>
+                            </LinearLayout>
+
+
+                            <LinearLayout
+                                android:id="@+id/hideenedittextdataemphistory"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal"
+                                android:visibility="gone">
+
+                                <TextView
+                                    android:layout_width="130dp"
+                                    android:layout_height="60dp"
+                                    android:layout_gravity="center"
+                                    android:text=""
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+                                <EditText
+                                    android:layout_width="150dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/lldesign4"
+                                    android:padding="5dp"></EditText>
+
+                            </LinearLayout>
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="visible">
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:layout_marginTop="10dp">
+
+                                <TextView
+                                    android:layout_width="200dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:text="Please upload the documents:"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp"></TextView>
+
+
+                            </LinearLayout>
+
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:text="Document 1"
+                                    android:textColor="@color/black"></TextView>
+                                <ImageView
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:src="@drawable/ic_star_red"></ImageView>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                >
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4">
+                                    <Spinner
+                                        android:id="@+id/doc1_spinner"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="40dp"
+                                        android:layout_weight="1"></Spinner>
+                                </LinearLayout>
+
+
+                                <EditText
+                                    android:id="@+id/another_pic1_edittext"
+                                    android:layout_width="0dp"
+                                    android:layout_height="40dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:gravity="center"></EditText>
+
+                                <ImageView
+                                    android:id="@+id/img_take_emp_history"
+                                    android:layout_width="0dp"
+                                    android:layout_height="50dp"
+                                    android:layout_weight="0.5"
+                                    android:src="@drawable/attach"></ImageView>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="0.5">
+                                    <ImageView
+                                        android:id="@+id/img_cap1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="match_parent"/>
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:text="Document 2"
+                                    android:textColor="@color/black"></TextView>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                >
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4">
+                                    <Spinner
+                                        android:id="@+id/doc2_spinner"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="40dp"
+                                        android:layout_weight="1"></Spinner>
+                                </LinearLayout>
+
+                                <EditText
+                                    android:id="@+id/another_pic2_edittext"
+                                    android:layout_width="0dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:gravity="center"></EditText>
+
+                                <ImageView
+                                    android:id="@+id/img_take1_emp_history"
+                                    android:layout_width="0dp"
+                                    android:layout_height="50dp"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="0.5"
+                                    android:src="@drawable/attach"></ImageView>
+
+                                <!-- <ImageView
+                                     android:id="@+id/img_cap2"
+                                     android:layout_width="0dp"
+                                     android:layout_height="match_parent"
+                                     android:layout_weight="0.5"></ImageView>-->
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="0.5">
+                                    <ImageView
+                                        android:id="@+id/img_cap2"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="match_parent"/>
+                                </LinearLayout>
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:layout_marginTop="2dp"
+                                    android:gravity="center"
+                                    android:text="Document3"
+                                    android:textColor="@color/black"></TextView>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                >
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4">
+                                    <Spinner
+                                        android:id="@+id/doc3_spinner"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="40dp"
+                                        android:layout_weight="1"></Spinner>
+                                </LinearLayout>
+
+                                <EditText
+                                    android:id="@+id/another_pic3_edittext"
+                                    android:layout_width="0dp"
+                                    android:layout_height="40dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/lldesign4"
+                                    android:gravity="center"></EditText>
+
+                                <ImageView
+                                    android:id="@+id/img_take_emp2_history"
+                                    android:layout_width="0dp"
+                                    android:layout_height="50dp"
+                                    android:layout_weight="0.5"
+                                    android:src="@drawable/attach"></ImageView>
+
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="0.5">
+                                    <ImageView
+                                        android:id="@+id/img_cap3"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="match_parent"/>
+                                </LinearLayout>
+
+                                <!--<ImageView
+                                    android:id="@+id/img_cap3"
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="0.5"></ImageView>-->
+
+
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="20dp"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <Button
+                                android:id="@+id/employerhistory_emp_save"
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:background="@drawable/gradientcolor1"
+                                android:text="Save &amp; Add more"
+                                android:textColor="@color/white"/>
+
+                            <Button
+                                android:id="@+id/employerhistory_emp_submit"
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:background="@drawable/gradientcolor1"
+                                android:text="Submit"
+                                android:layout_marginTop="10dp"
+                                android:textColor="@color/white"></Button>
+                        </LinearLayout>
+                    </LinearLayout>
+                </ScrollView>
+            </LinearLayout>
+            <LinearLayout
+                android:visibility="visible"
+                android:layout_gravity="bottom"
+                android:background="@drawable/gradientcolor5"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center|bottom"
+                android:id="@+id/llStep"
+                android:paddingBottom="40dp">
+                <pl.droidsonroids.gif.GifImageView
+                    android:layout_width="200dp"
+                    android:layout_height="200dp"
+                    android:src="@drawable/succesman"></pl.droidsonroids.gif.GifImageView>
+                <TextView
+                    android:layout_margin="20dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="18sp"
+                    android:textColor="@color/white"
+                    android:text="You're doing fantastic! ! Let's spotlight your professional achievements.
+Fill in your employment details to highlight your expertise and take the next step toward your future success!"
+                    android:textAlignment="center"></TextView>
+                <ProgressBar
+                    android:id="@+id/progressBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:indeterminate="false"
+                    android:max="10"
+                    android:minHeight="30dp"
+                    android:minWidth="200dp"
+                    android:progress="0"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentRight="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_alignParentLeft="true"
+                    android:layout_alignParentStart="true" />
+            </LinearLayout>
+        </FrameLayout>
+
+    </LinearLayout>
+</layout>
