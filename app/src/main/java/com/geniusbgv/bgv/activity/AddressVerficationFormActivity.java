@@ -1282,8 +1282,11 @@ public class AddressVerficationFormActivity extends AppCompatActivity {
             public void onClick(View v) {
                 bitmap = canvasLL.getSignatureBitmap();
                 try {
-                   saveImage(bitmap);
-                } catch (FileNotFoundException e) {
+                    signatureFile = saveImage(bitmap);
+                    if (signatureFile == null){
+                        Toast.makeText(gps, "The signature could not be saved properly", Toast.LENGTH_SHORT).show();
+                    }
+                } catch (Exception e) {
                     e.printStackTrace();
                 }
                 alerDialog1.dismiss();
@@ -1334,7 +1337,8 @@ public class AddressVerficationFormActivity extends AppCompatActivity {
         layout_to_image = new Layout_to_Image(AddressVerficationFormActivity.this, imgSign);
         bitmap = layout_to_image.convert_layout();
         Uri tempUri = getImageUri(getApplicationContext(), bitmap);
-        File finalFile = new File(getRealPathFromURI(tempUri));
+        File finalFile = signatureFile;
+        //File finalFile = new File(getRealPathFromURI(tempUri));
         //File finalFile2 = bitmapToFile(this,bitmap);
         RequestBody mFile1 = RequestBody.create(MediaType.parse(".jpg"), finalFile);
         MultipartBody.Part fileToUpload1 = MultipartBody.Part.createFormData("file", finalFile.getName(), mFile1);
@@ -2320,11 +2324,12 @@ public class AddressVerficationFormActivity extends AppCompatActivity {
     }
 
 
-    public void saveImage(Bitmap myBitmap) throws FileNotFoundException {
+    /*public void saveImage(Bitmap myBitmap) throws FileNotFoundException {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         myBitmap.compress(Bitmap.CompressFormat.JPEG, 90, bytes);
-        wallpaperDirectory = new File(
-                Environment.getExternalStorageDirectory() + IMAGE_DIRECTORY /*iDyme folder*/);
+        *//*wallpaperDirectory = new File(
+                Environment.getExternalStorageDirectory() + IMAGE_DIRECTORY *//**//*iDyme folder*//**//*);*//*
+        wallpaperDirectory =  new File(getExternalFilesDir(null), IMAGE_DIRECTORY);
         // have the object build the directory structure, if needed.
         if (!wallpaperDirectory.exists()) {
             wallpaperDirectory.mkdirs();
@@ -2339,7 +2344,7 @@ public class AddressVerficationFormActivity extends AppCompatActivity {
             } catch (IOException e) {
                 e.printStackTrace();
             }
-            /*FileOutputStream fo = null;
+            *//*FileOutputStream fo = null;
             try {
                 fo = new FileOutputStream(f);
             } catch (FileNotFoundException e) {
@@ -2353,10 +2358,10 @@ public class AddressVerficationFormActivity extends AppCompatActivity {
                 fo.close();
                 Log.d("TAG", "File Saved::--->" + f.getAbsolutePath());
 
-            }*/
+            }*//*
             Bitmap bitmap = myBitmap;
             ByteArrayOutputStream bos = new ByteArrayOutputStream();
-            bitmap.compress(Bitmap.CompressFormat.PNG, 0 /*ignored for PNG*/, bos);
+            bitmap.compress(Bitmap.CompressFormat.PNG, 0 *//*ignored for PNG*//*, bos);
             byte[] bitmapdata = bos.toByteArray();
 
 //write the bytes in file
@@ -2365,15 +2370,66 @@ public class AddressVerficationFormActivity extends AppCompatActivity {
             fos.flush();
             fos.close();
 
-        /*} catch (IOException e1) {
+        *//*} catch (IOException e1) {
             e1.printStackTrace();
-        }*/
+        }*//*
 
 
         } catch (IOException e) {
             e.printStackTrace();
         }
 
+    }*/
+
+    private File saveImage(Bitmap bitmap) {
+
+        // Create Handcare folder inside app-specific storage
+        wallpaperDirectory =  new File(getExternalFilesDir(null), IMAGE_DIRECTORY);
+
+        // Create directory if it doesn't exist
+        if (!wallpaperDirectory.exists()) {
+            if (!wallpaperDirectory.mkdirs()) {
+                Log.e("SAVE_IMAGE", "Failed to create directory.");
+                return null;
+            }
+        }
+
+        // Create image file
+        File imageFile = new File(
+                wallpaperDirectory,
+                System.currentTimeMillis() + ".jpg");
+
+        FileOutputStream fos = null;
+
+        try {
+
+            fos = new FileOutputStream(imageFile);
+
+            // Save as JPEG
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 90, fos);
+
+            fos.flush();
+
+            Log.d("SAVE_IMAGE", "Saved Successfully");
+            Log.d("SAVE_IMAGE", "Path : " + imageFile.getAbsolutePath());
+            Log.d("SAVE_IMAGE", "Exists : " + imageFile.exists());
+            Log.d("SAVE_IMAGE", "Size : " + imageFile.length());
+
+            return imageFile;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+
+        } finally {
+
+            if (fos != null) {
+                try {
+                    fos.close();
+                } catch (IOException ignored) {
+                }
+            }
+        }
     }
 
         private void showInternetAlert() {

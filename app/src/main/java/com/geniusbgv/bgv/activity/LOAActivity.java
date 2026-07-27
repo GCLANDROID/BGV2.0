@@ -47,6 +47,7 @@ public class LOAActivity extends AppCompatActivity {
     String devId;
     String CIFflag;
     TextView txtConsent;
+    int saveCount=0;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -140,8 +141,9 @@ public class LOAActivity extends AppCompatActivity {
     }
 
 
-    private File saveBitMap(Context context, View drawView) {
-        File pictureFileDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Handcare");
+    /*private File saveBitMap(Context context, View drawView) {
+        //File pictureFileDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Handcare");
+        File pictureFileDir =  new File(context.getExternalFilesDir(Environment.DIRECTORY_PICTURES), "Handcare");
         if (!pictureFileDir.exists()) {
             boolean isDirectoryCreated = pictureFileDir.mkdirs();
             if (!isDirectoryCreated)
@@ -163,6 +165,57 @@ public class LOAActivity extends AppCompatActivity {
         }
         scanGallery(context, pictureFile.getAbsolutePath());
         return pictureFile;
+    }*/
+
+    private File saveBitMap(Context context, View drawView) {
+
+        // Create Handcare folder inside app-specific Pictures directory
+        File pictureFileDir = new File(
+                context.getExternalFilesDir(Environment.DIRECTORY_PICTURES),
+                "Handcare");
+
+        // Create directory if it doesn't exist
+        if (!pictureFileDir.exists()) {
+            if (!pictureFileDir.mkdirs()) {
+                Log.e("MY_TAG", "Failed to create directory");
+                return null;
+            }
+        }
+
+        // Create image file
+        String fileName = System.currentTimeMillis() + ".jpg";
+        File pictureFile = new File(pictureFileDir, fileName);
+
+        Bitmap bitmap = getBitmapFromView(drawView);
+
+        FileOutputStream outputStream = null;
+
+        try {
+
+            outputStream = new FileOutputStream(pictureFile);
+
+            // Save bitmap as JPEG
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, outputStream);
+
+            outputStream.flush();
+
+            Log.d("IMAGE_PATH", pictureFile.getAbsolutePath());
+            Log.d("IMAGE_EXISTS", String.valueOf(pictureFile.exists()));
+            Log.d("IMAGE_SIZE", String.valueOf(pictureFile.length()));
+
+            return pictureFile;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        } finally {
+            if (outputStream != null) {
+                try {
+                    outputStream.close();
+                } catch (IOException ignored) {
+                }
+            }
+        }
     }
 
     //create bitmap from view and returns it
