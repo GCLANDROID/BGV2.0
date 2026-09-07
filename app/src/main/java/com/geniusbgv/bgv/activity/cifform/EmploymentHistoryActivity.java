@@ -145,6 +145,7 @@ public class EmploymentHistoryActivity extends AppCompatActivity {
     String DOJ="",DOL="";
     AlertDialog alertDialog;
     boolean isDocument2 = false,isDocument3 = false;
+    String currentEmployerConsent = "0";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -1075,6 +1076,16 @@ public class EmploymentHistoryActivity extends AppCompatActivity {
             }
         });
 
+        binding.radioGroupOption.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(@NonNull RadioGroup radioGroup, int checkedId) {
+                if (checkedId == R.id.rbYes){
+                    currentEmployerConsent = "1";
+                } else if(checkedId == R.id.rbNo){
+                    currentEmployerConsent = "0";
+                }
+            }
+        });
 
     }
 
@@ -1120,6 +1131,7 @@ public class EmploymentHistoryActivity extends AppCompatActivity {
             current_employee_details.put("HRName", binding.employerhistoryEmpHrName.getText().toString().trim());
             current_employee_details.put("HREmail", binding.employerhistoryEmpEmailId.getText().toString().trim());
             current_employee_details.put("HRContact", binding.employerhistoryEmpContactNo.getText().toString().trim());
+            current_employee_details.put("CurrentEmployerConsent", currentEmployerConsent);
             jsonArray.put(current_employee_details);
             outerObject.put("EmploymentList", jsonArray);
         } catch (Exception e) {
@@ -1193,6 +1205,7 @@ public class EmploymentHistoryActivity extends AppCompatActivity {
                             JSONObject ob = response;
                             String s1 = ob.optString("responseCode");
                             if (s1.equals("1")) {
+                                currentEmployerConsent = "0";
                                 successAlert();
                             }
                         } catch (JSONException e) {
@@ -2103,7 +2116,8 @@ public class EmploymentHistoryActivity extends AppCompatActivity {
                                                 obj.getString("ReleaseLetter"),
                                                 obj.optString("Anyother"),
                                                 obj.optString("UANNumber"),
-                                                obj.optString("AnyOtherDocName")
+                                                obj.optString("AnyOtherDocName"),
+                                                obj.optInt("CurrentEmployerConsent")
                                         );
                                         empHistoryList.add(employeeHistoryModel);
                                     }
@@ -2414,6 +2428,13 @@ public class EmploymentHistoryActivity extends AppCompatActivity {
             binding.contractualRadioButton.setChecked(true);
         }
         binding.employerhistoryEmpSave.setText("Save");
+        if (empHistoryList.get(position).getCurrentEmployerConsent() == 1){
+            binding.rbYes.setChecked(true);
+            binding.rbNo.setChecked(false);
+        } else {
+            binding.rbYes.setChecked(false);
+            binding.rbNo.setChecked(true);
+        }
         Log.e(TAG, "Offer Letter: "+empHistoryList.get(position).getOfferLetter());
         Log.e(TAG, "PaySlip: "+empHistoryList.get(position).paySlip);
         Log.e(TAG, "ReleaseLetter: "+empHistoryList.get(position).getReleaseLetter());

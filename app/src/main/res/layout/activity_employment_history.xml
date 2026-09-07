@@ -356,7 +356,7 @@
                                     android:layout_width="20dp"
                                     android:layout_height="20dp"
                                     android:src="@drawable/pencil"
-                                    android:tint="@color/white"></ImageView>
+                                    app:tint="@color/white"></ImageView>
 
 
                             </LinearLayout>
@@ -2299,6 +2299,53 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
+                            android:paddingHorizontal="10dp"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/background_15">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Is this your Current Employer? Optional"
+                                android:textColor="#1573a8"
+                                android:textSize="17sp"
+                                android:layout_marginTop="10dp"
+                                android:textStyle="bold"/>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="#1573a8"
+                                android:text="If this is your current employer, would you like to provide consent for us to contact them for employment verification?"/>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="#1573a8"
+                                android:text="This field is optional. You may select &quot;No&quot; or leave it unanswered."/>
+
+                            <RadioGroup
+                                android:id="@+id/radioGroupOption"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="vertical">
+
+                                <RadioButton
+                                    android:id="@+id/rbYes"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Yes, this is my current employer &amp; I hereby provide my consent." />
+
+                                <RadioButton
+                                    android:id="@+id/rbNo"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="No" />
+
+                            </RadioGroup>
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
                             android:visibility="visible">
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -2311,7 +2358,7 @@
                                     android:layout_gravity="center"
                                     android:text="Please upload the documents:"
                                     android:textColor="@color/black"
-                                    android:textSize="14sp"></TextView>
+                                    android:textSize="14sp"/>
 
 
                             </LinearLayout>

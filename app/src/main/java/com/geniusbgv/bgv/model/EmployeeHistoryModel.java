@@ -27,8 +27,9 @@ public class EmployeeHistoryModel {
     public String anyother;
     public String UANNumber;
     public String AnyOtherDocName;
+    public int CurrentEmployerConsent;
 
-    public EmployeeHistoryModel(String $id, String employmentId,String employerName, String postingLocation, String contactNo, String employeeCode, String designation, String department, String position, String dOJ, String dOL, String lastCTC, String managerName, String managerContact, String managerEmail, String hRName, String hREmail, String hRContact, String offerLetter, String paySlip, String releaseLetter, String anyother,String UANNumber,String AnyOtherDocName) {
+    public EmployeeHistoryModel(String $id, String employmentId,String employerName, String postingLocation, String contactNo, String employeeCode, String designation, String department, String position, String dOJ, String dOL, String lastCTC, String managerName, String managerContact, String managerEmail, String hRName, String hREmail, String hRContact, String offerLetter, String paySlip, String releaseLetter, String anyother,String UANNumber,String AnyOtherDocName,int CurrentEmployerConsent) {
         this.$id = $id;
         this.employmentId = employmentId;
         this.employerName = employerName;
@@ -53,6 +54,7 @@ public class EmployeeHistoryModel {
         this.anyother = anyother;
         this.UANNumber = UANNumber;
         this.AnyOtherDocName = AnyOtherDocName;
+        this.CurrentEmployerConsent = CurrentEmployerConsent;
     }
 
     public String get$id() {
@@ -246,5 +248,13 @@ public class EmployeeHistoryModel {
 
     public void setAnyOtherDocName(String anyOtherDocName) {
         AnyOtherDocName = anyOtherDocName;
+    }
+
+    public int getCurrentEmployerConsent() {
+        return CurrentEmployerConsent;
+    }
+
+    public void setCurrentEmployerConsent(int CurrentEmployerConsent) {
+        this.CurrentEmployerConsent = CurrentEmployerConsent;
     }
 }
