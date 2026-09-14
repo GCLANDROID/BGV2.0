@@ -713,19 +713,41 @@ public class PersonalInformationActivity extends AppCompatActivity {
                             Present_Stay_To = dayOfMonth + " " + monthString+ " " + year;
 
                             SimpleDateFormat sdf = new SimpleDateFormat("d MMM yyy");
+                            String currentDate = sdf.format(new Date());
+                            Log.e("DATE", currentDate);
                             Date Present_Stay_From_Date = null;
                             try {
                                 Present_Stay_From_Date = sdf.parse(Present_Stay_From);
                             } catch (ParseException e) {
                                 e.printStackTrace();
+                                if (Present_Stay_From.contains("Sep")){
+                                    Present_Stay_From = Present_Stay_From.replace(" Sep "," Sept ");
+                                    Log.e(TAG, "onDateSet: "+Present_Stay_From);
+                                }
+
+                                try {
+                                    Present_Stay_From_Date = sdf.parse(Present_Stay_From);
+                                } catch (ParseException ex) {
+                                    e.printStackTrace();
+                                }
                             }
 
                             SimpleDateFormat df = new SimpleDateFormat("d MMM yyy");
                             Date Present_Stay_To_Date = null;
                             try {
                                 Present_Stay_To_Date = df.parse(Present_Stay_To);
-                            } catch (ParseException e) {
+                            } catch (Exception e) {
                                 e.printStackTrace();
+                                if(Present_Stay_To.contains("Sep")){
+                                    Present_Stay_To = Present_Stay_To.replace(" Sep "," Sept ");
+                                    Log.e(TAG, "onDateSet: "+Present_Stay_To);
+                                }
+
+                                try {
+                                    Present_Stay_To_Date = df.parse(Present_Stay_To);
+                                } catch (Exception ex) {
+                                    e.printStackTrace();
+                                }
                             }
 
                             if (Present_Stay_To_Date.getTime() < Present_Stay_From_Date.getTime() || Present_Stay_From_Date.getTime() == Present_Stay_To_Date.getTime()) {
