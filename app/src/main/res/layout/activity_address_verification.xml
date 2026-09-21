@@ -486,13 +486,13 @@
                         android:layout_height="match_parent"
                         android:layout_marginHorizontal="10dp"
                         android:layout_marginVertical="10dp"
+                        android:background="@drawable/rounded_image"
                         android:visibility="gone">
 
                         <ImageView
                             android:id="@+id/imgPic2"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/rounded_image"
                             android:layout_gravity="center"/>
 
                         <ImageView
@@ -609,6 +609,7 @@
                         android:layout_marginHorizontal="10dp"
                         android:layout_marginVertical="10dp"
                         android:gravity="center"
+                        android:background="@drawable/rounded_image"
                         android:visibility="gone">
 
                         <ImageView
