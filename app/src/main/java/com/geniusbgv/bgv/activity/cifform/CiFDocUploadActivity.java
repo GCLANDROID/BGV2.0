@@ -6,6 +6,7 @@ import android.app.Dialog;
 import android.app.ProgressDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
@@ -26,6 +27,7 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -82,6 +84,8 @@ public class CiFDocUploadActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         setContentView(R.layout.activity_cif_docupload);
         initView();
     }
@@ -94,7 +98,12 @@ public class CiFDocUploadActivity extends AppCompatActivity {
         progressDialog.show();
         //sGetFiles
         String Candidate = prefManager.getCandidateId();
+        String LoginId = prefManager.getLoginId();
+        String AccessToken = prefManager.getAccessToken();
         Log.e(TAG, "getDocumentDetails: CandidateId: "+Candidate);
+        Log.e(TAG, "getDocumentDetails: CandidateID: "+LoginId);
+        Log.e(TAG, "getDocumentDetails: VerificationType: "+verficationID);
+        Log.e(TAG, "getDocumentDetails: VerificationType: "+AccessToken);
         AndroidNetworking.get(Api.sGetFiles)
                 .addQueryParameter("CandidateID", prefManager.getLoginId())
                 .addQueryParameter("VerificationType", verficationID)

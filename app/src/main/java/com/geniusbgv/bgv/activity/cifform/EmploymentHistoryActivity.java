@@ -7,6 +7,7 @@ import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -42,6 +43,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.databinding.DataBindingUtil;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
@@ -89,6 +91,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -149,6 +152,8 @@ public class EmploymentHistoryActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         binding = DataBindingUtil.setContentView(this, R.layout.activity_employment_history);
         initializer();
 
@@ -243,21 +248,21 @@ public class EmploymentHistoryActivity extends AppCompatActivity {
                 try {
                     oncapturepdf(data);
                 } catch (IOException e) {
-                    throw new RuntimeException(e);
+                    e.printStackTrace();
                 }
                 fileFlag = 1;
             } else if (requestCode == 12) {
                 try {
                     oncapturepdf1(data);
                 } catch (IOException e) {
-                    throw new RuntimeException(e);
+                    e.printStackTrace();
                 }
                 fileFlag = 1;
             } else if (requestCode == 13) {
                 try {
                     oncapturepdf2(data);
                 } catch (IOException e) {
-                    throw new RuntimeException(e);
+                    e.printStackTrace();
                 }
                 fileFlag = 1;
             }
@@ -2460,16 +2465,23 @@ public class EmploymentHistoryActivity extends AppCompatActivity {
                 new Thread(new Runnable() {
                     @Override
                     public void run() {
+                       /* Log.e(TAG, "downloadAndSavePDF: "+ RealPathUtil.getRealPath(EmploymentHistoryActivity.this,Uri.fromFile(downloadAndSavePDF(
+                                downloadCall1,
+                                URL,
+                                FindDocumentInformation.FileNameFromURL(URL)
+                        ))));*/
                         try {
-                            firstimage = FileToBase64Converter.convertToBase64( downloadAndSavePDF(
+                            /*firstimage = FileToBase64Converter.convertToBase64(downloadAndSavePDF(
                                     downloadCall1,
                                     URL,
                                     FindDocumentInformation.FileNameFromURL(URL)
-                            ));
+                            ));*/
+
+                            firstimage = pdfUrlToBase64(URL);
                         } catch (IOException e) {
-                            throw new RuntimeException(e);
+                            e.printStackTrace();
                         }
-                        //Log.e(TAG, "run: "+firstimage);
+                        Log.e(TAG, "firstimage: "+firstimage);
                         base64[0] = firstimage;
                         image_extn = firstimage + "_" + ext + "_" + doc1_item;
                         //Log.e(TAG, "PDF 1: "+image_extn);
@@ -2564,15 +2576,11 @@ public class EmploymentHistoryActivity extends AppCompatActivity {
                     @Override
                     public void run() {
                         final String[] base64 = {""};
-                        cancelDownload(downloadCall2);
+                        //cancelDownload(downloadCall2);
                         try {
-                            firstimage1 = FileToBase64Converter.convertToBase64(downloadAndSavePDF1(
-                                    downloadCall2,
-                                    URL,
-                                    FindDocumentInformation.FileNameFromURL(URL)
-                            ));
-                        } catch (IOException e) {
-                            throw new RuntimeException(e);
+                            firstimage1 =  pdfUrlToBase64(URL);
+                        } catch (Exception e) {
+                            e.printStackTrace();
                         }
                         //Log.e(TAG, "run: "+firstimage1);
                         base64[0] = firstimage1;
@@ -2676,17 +2684,13 @@ public class EmploymentHistoryActivity extends AppCompatActivity {
                     public void run() {
                         Log.e(TAG, "ext2  ======= 2: ");
                         String base64[] = {""};
-                        cancelDownload(downloadCall3);
+                        //cancelDownload(downloadCall3);
                         try {
                             Log.e(TAG, "run: called");
                             Log.e(TAG, "ext2  ======= 3: ");
-                            firstimage2 = FileToBase64Converter.convertToBase64(downloadAndSavePDF2(
-                                    downloadCall3,
-                                    URL,
-                                    FindDocumentInformation.FileNameFromURL(URL)
-                            ));
-                        } catch (IOException e) {
-                            throw new RuntimeException(e);
+                            firstimage2 =  pdfUrlToBase64(URL);
+                        } catch (Exception e) {
+                            e.printStackTrace();
                         }
                         //Log.e(TAG, "run: "+firstimage2);
                         Log.e(TAG, "ext2  ======= 4: ");
@@ -2925,7 +2929,112 @@ public class EmploymentHistoryActivity extends AppCompatActivity {
                 .into(target);*/         // Use the Target to get the Bitmap
     }
 
+    /*private File downloadAndSavePDF(Call downloadCall, String url, String fileName) {
+
+        OkHttpClient client = new OkHttpClient();
+
+        Request request = new Request.Builder()
+                .url(url)
+                .build();
+
+        downloadCall = client.newCall(request);
+
+        // Create PDF file path
+        String finalFileName = fileName;
+
+        if (!fileName.toLowerCase(Locale.ROOT).endsWith(".pdf")) {
+            finalFileName = fileName + ".pdf";
+        }
+
+        File downloadDir = Environment.getExternalStoragePublicDirectory(
+                Environment.DIRECTORY_DOWNLOADS
+        );
+
+        // Make sure Downloads directory exists
+        if (!downloadDir.exists()) {
+            downloadDir.mkdirs();
+        }
+
+        File pdfFile = new File(downloadDir, finalFileName);
+
+        // =========================================================
+        // IMPORTANT: If file already exists, don't download again
+        // =========================================================
+        if (pdfFile.exists() && pdfFile.length() > 0) {
+
+            Log.d(TAG, "PDF already exists: " + pdfFile.getAbsolutePath());
+
+            return pdfFile;
+        }
+
+        // =========================================================
+        // File doesn't exist -> Download it
+        // =========================================================
+        try (Response response = downloadCall.execute()) {
+
+            if (!response.isSuccessful()) {
+                Log.e(TAG, "Failed to download PDF. Response code: "
+                        + response.code());
+                return null;
+            }
+
+            if (response.body() == null) {
+                Log.e(TAG, "Response body is null");
+                return null;
+            }
+
+            try (InputStream inputStream = response.body().byteStream();
+                 OutputStream outputStream = new FileOutputStream(pdfFile)) {
+
+                byte[] buffer = new byte[8192];
+                int bytesRead;
+
+                while ((bytesRead = inputStream.read(buffer)) != -1) {
+                    outputStream.write(buffer, 0, bytesRead);
+                }
+
+                outputStream.flush();
+
+                Log.d(TAG, "PDF downloaded successfully: "
+                        + pdfFile.getAbsolutePath());
+
+                return pdfFile;
+
+            } catch (IOException e) {
+
+                Log.e(TAG, "Error saving PDF", e);
+
+                // Delete incomplete file
+                if (pdfFile.exists()) {
+                    pdfFile.delete();
+                }
+
+                return null;
+            }
+
+        } catch (IOException e) {
+
+            Log.e(TAG, "Error downloading PDF", e);
+            return null;
+        }
+    }*/
+
     private File downloadAndSavePDF(Call downloadCall,String url,String fileName) {
+        File downloadDir = Environment.getExternalStoragePublicDirectory(
+                Environment.DIRECTORY_DOWNLOADS
+        );
+        File pdfFile;
+        if (fileName.endsWith("pdf") || fileName.endsWith("PDF")){
+            pdfFile = new File(downloadDir, fileName);
+        } else {
+            pdfFile = new File(downloadDir, fileName+ ".pdf");
+        }
+
+        // 1. Check if the file already exists
+        if (pdfFile.exists() && pdfFile.length() > 0) {
+            Log.d(TAG, "PDF already exists. No need to download.");
+            return pdfFile;
+        }
         // Create OkHttp client to handle the download
         OkHttpClient client = new OkHttpClient();
 
@@ -2941,12 +3050,17 @@ public class EmploymentHistoryActivity extends AppCompatActivity {
 
             if (response.isSuccessful()) {
                 // Define the file where the PDF will be saved
-                File pdfFile = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), fileName+ ".pdf");
+                /*File pdfFile;
+                if (fileName.endsWith("pdf") || fileName.endsWith("PDF")){
+                    pdfFile = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), fileName);
+                } else {
+                    pdfFile = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), fileName+ ".pdf");
+                }*/
+
 
                 // Create the output stream to save the file
-                try (InputStream inputStream = response.body().byteStream();
-                     OutputStream outputStream = new FileOutputStream(pdfFile)) {
-
+                try (InputStream inputStream = response.body().byteStream();) {
+                    OutputStream outputStream = new FileOutputStream(pdfFile);
                     byte[] buffer = new byte[4096];
                     int bytesRead;
 
@@ -2957,8 +3071,9 @@ public class EmploymentHistoryActivity extends AppCompatActivity {
 
                     // Return the saved file
                     return pdfFile;
-                } catch (IOException e) {
+                } catch (Exception e) {
                     Log.e(TAG, "Error saving PDF", e);
+                    e.printStackTrace();
                     return null;
                 }
             } else {
@@ -2971,7 +3086,7 @@ public class EmploymentHistoryActivity extends AppCompatActivity {
         }
     }
 
-    private File downloadAndSavePDF1(Call downloadCall,String url,String fileName) {
+   /* private File downloadAndSavePDF1(Call downloadCall,String url,String fileName) {
         // Create OkHttp client to handle the download
         OkHttpClient client = new OkHttpClient();
 
@@ -3015,9 +3130,84 @@ public class EmploymentHistoryActivity extends AppCompatActivity {
             Log.e(TAG, "Error downloading PDF", e);
             return null;
         }
+    }*/
+
+    private File downloadAndSavePDF1(Call downloadCall, String url, String fileName) {
+
+        File downloadDir = Environment.getExternalStoragePublicDirectory(
+                Environment.DIRECTORY_DOWNLOADS
+        );
+
+        File pdfFile;
+        if (fileName.endsWith("pdf") || fileName.endsWith("PDF")){
+            pdfFile = new File(downloadDir, fileName);
+        } else {
+            pdfFile = new File(downloadDir, fileName+ ".pdf");
+        }
+
+        // 1. Check if the file already exists
+        if (pdfFile.exists() && pdfFile.length() > 0) {
+            Log.d(TAG, "PDF already exists. No need to download.");
+            return pdfFile;
+        }
+
+        // 2. File does not exist, so download it
+        OkHttpClient client = new OkHttpClient();
+
+        Request request = new Request.Builder()
+                .url(url)
+                .build();
+
+        downloadCall = client.newCall(request);
+
+        try (Response response = downloadCall.execute()) {
+
+            if (!response.isSuccessful()) {
+                Log.e(TAG, "Failed to download PDF. Response code: " + response.code());
+                return null;
+            }
+
+            if (response.body() == null) {
+                Log.e(TAG, "Response body is null");
+                return null;
+            }
+
+            if (!downloadDir.exists() && !downloadDir.mkdirs()) {
+                Log.e(TAG, "Could not create Downloads directory");
+                return null;
+            }
+
+            //pdfFile = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), fileName);
+
+            try (InputStream inputStream = response.body().byteStream();
+                 OutputStream outputStream = new FileOutputStream(pdfFile)) {
+
+                byte[] buffer = new byte[4096];
+                int bytesRead;
+
+                while ((bytesRead = inputStream.read(buffer)) != -1) {
+                    outputStream.write(buffer, 0, bytesRead);
+                }
+
+                outputStream.flush();
+
+                if (pdfFile.exists() && pdfFile.length() > 0) {
+                    Log.d(TAG, "PDF downloaded successfully.");
+                    return pdfFile;
+                }
+
+            } catch (IOException e) {
+                Log.e(TAG, "Error saving PDF", e);
+            }
+
+        } catch (IOException e) {
+            Log.e(TAG, "Error downloading PDF", e);
+        }
+
+        return null;
     }
 
-    private File downloadAndSavePDF2(Call downloadCall,String url,String fileName) {
+    /*private File downloadAndSavePDF2(Call downloadCall,String url,String fileName) {
         // Create OkHttp client to handle the download
         OkHttpClient client = new OkHttpClient();
 
@@ -3061,6 +3251,76 @@ public class EmploymentHistoryActivity extends AppCompatActivity {
             Log.e(TAG, "Error downloading PDF", e);
             return null;
         }
+    }*/
+
+    private File downloadAndSavePDF2(Call downloadCall, String url, String fileName) {
+
+        File downloadDir = Environment.getExternalStoragePublicDirectory(
+                Environment.DIRECTORY_DOWNLOADS
+        );
+
+        File pdfFile = new File(downloadDir, fileName + ".pdf");
+
+        // 1. Check if the file already exists
+        if (pdfFile.exists() && pdfFile.length() > 0) {
+            Log.d(TAG, "PDF already exists. No need to download.");
+            return pdfFile;
+        }
+
+        // 2. File does not exist, so download it
+        OkHttpClient client = new OkHttpClient();
+
+        Request request = new Request.Builder()
+                .url(url)
+                .build();
+
+        downloadCall = client.newCall(request);
+
+        try (Response response = downloadCall.execute()) {
+
+            if (!response.isSuccessful()) {
+                Log.e(TAG, "Failed to download PDF. Response code: " + response.code());
+                return null;
+            }
+
+            if (response.body() == null) {
+                Log.e(TAG, "Response body is null");
+                return null;
+            }
+
+            if (!downloadDir.exists() && !downloadDir.mkdirs()) {
+                Log.e(TAG, "Could not create Downloads directory");
+                return null;
+            }
+
+            //pdfFile = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), fileName);
+
+            try (InputStream inputStream = response.body().byteStream();
+                 OutputStream outputStream = new FileOutputStream(pdfFile)) {
+
+                byte[] buffer = new byte[4096];
+                int bytesRead;
+
+                while ((bytesRead = inputStream.read(buffer)) != -1) {
+                    outputStream.write(buffer, 0, bytesRead);
+                }
+
+                outputStream.flush();
+
+                if (pdfFile.exists() && pdfFile.length() > 0) {
+                    Log.d(TAG, "PDF downloaded successfully.");
+                    return pdfFile;
+                }
+
+            } catch (IOException e) {
+                Log.e(TAG, "Error saving PDF", e);
+            }
+
+        } catch (IOException e) {
+            Log.e(TAG, "Error downloading PDF", e);
+        }
+
+        return null;
     }
 
     private void cancelDownload(Call downloadCall) {
@@ -3271,5 +3531,30 @@ public class EmploymentHistoryActivity extends AppCompatActivity {
     }
     public boolean isValidEmail(String email) {
         return !TextUtils.isEmpty(email) && Patterns.EMAIL_ADDRESS.matcher(email).matches();
+    }
+
+    private String pdfUrlToBase64(String url) throws IOException {
+
+        OkHttpClient client = new OkHttpClient();
+
+        Request request = new Request.Builder()
+                .url(url)
+                .build();
+
+        try (Response response = client.newCall(request).execute()) {
+
+            if (!response.isSuccessful() || response.body() == null) {
+                throw new IOException("Download failed: " + response.code());
+            }
+
+            // Read the ACTUAL PDF file bytes
+            byte[] pdfBytes = response.body().bytes();
+
+            // Convert PDF bytes to Base64
+            return android.util.Base64.encodeToString(
+                    pdfBytes,
+                    android.util.Base64.NO_WRAP
+            );
+        }
     }
 }

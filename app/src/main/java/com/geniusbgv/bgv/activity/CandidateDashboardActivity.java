@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
@@ -23,6 +24,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.android.volley.DefaultRetryPolicy;
@@ -82,6 +84,8 @@ public class CandidateDashboardActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         setContentView(R.layout.activity_candidate_dashboard);
         initView();
         onClick();
@@ -220,7 +224,10 @@ public class CandidateDashboardActivity extends AppCompatActivity {
                     @Override
                     public void onResponse(String response) {
                         Log.d("responseLogin", response);
-                        progressBar.dismiss();
+                        if (!isFinishing() && !isDestroyed()
+                                && progressBar != null && progressBar.isShowing()) {
+                            progressBar.dismiss();
+                        }
                         candidate_details();
                         try {
                             JSONObject job1 = new JSONObject(response);
@@ -318,7 +325,7 @@ public class CandidateDashboardActivity extends AppCompatActivity {
                         try {
                             Log.e(MY_TAG, "CANDIDATE_DETAILS: " + response.toString(4));
                         } catch (JSONException e) {
-                            throw new RuntimeException(e);
+                            e.printStackTrace();
                         }
                         progressDialog.dismiss();
                         try {

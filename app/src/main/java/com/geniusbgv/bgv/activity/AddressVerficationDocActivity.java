@@ -7,6 +7,7 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.res.Resources;
 import android.database.Cursor;
 import android.graphics.Bitmap;
@@ -46,6 +47,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 
 import com.android.volley.DefaultRetryPolicy;
 import com.android.volley.Request;
@@ -218,9 +220,10 @@ public class AddressVerficationDocActivity extends AppCompatActivity implements 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         setContentView(R.layout.activity_address_verification);
-        
+
         initialize();
         onClick();
     }
@@ -765,65 +768,91 @@ public class AddressVerficationDocActivity extends AppCompatActivity implements 
 
         switch (requestCode) {
             case CAMERA_REQUEST1:
-                Log.e(TAG, "onActivityResult: "+data.getStringExtra("image"));
-                File imageFile = new File(data.getStringExtra("image"));
-                if (imageFile != null){
-                    CropImage.activity(Uri.fromFile(imageFile.getAbsoluteFile()), CropImageResultCode.CAMERA_REQUEST_1_REQUEST_CODE)
-                            .setGuidelines(CropImageView.Guidelines.ON) //enable image guid lines
-                            .setCropMenuCropButtonIcon(R.drawable.checked)
-                            .setCropMenuCropButtonTitle("Crop")
-                            .start(AddressVerficationDocActivity.this);
+                try {
+                    if (data != null){
+                        Log.e(TAG, "onActivityResult: "+data.getStringExtra("image"));
+                        File imageFile = new File(data.getStringExtra("image"));
+                        if (imageFile != null){
+                            CropImage.activity(Uri.fromFile(imageFile.getAbsoluteFile()), CropImageResultCode.CAMERA_REQUEST_1_REQUEST_CODE)
+                                    .setGuidelines(CropImageView.Guidelines.ON) //enable image guid lines
+                                    .setCropMenuCropButtonIcon(R.drawable.checked)
+                                    .setCropMenuCropButtonTitle("Crop")
+                                    .start(AddressVerficationDocActivity.this);
+                        }
+                    }
+                }catch (Exception e){
+                    e.printStackTrace();
                 }
             case DEFAULT_CAMERA_REQUEST1:
-                File imageFile3 = new File(getRealPathFromURIPath(img1URI));
-                if (imageFile3 != null){
-                    CropImage.activity(Uri.fromFile(imageFile3.getAbsoluteFile()), CropImageResultCode.DEFAULT_CAMERA_REQUEST_1_REQUEST_CODE)
-                            .setGuidelines(CropImageView.Guidelines.ON) //enable image guid lines
-                            .setCropMenuCropButtonIcon(R.drawable.checked)
-                            .setCropMenuCropButtonTitle("Crop")
-                            .start(AddressVerficationDocActivity.this);
+                try {
+                    File imageFile3 = new File(getRealPathFromURIPath(img1URI));
+                    if (imageFile3 != null){
+                        CropImage.activity(Uri.fromFile(imageFile3.getAbsoluteFile()), CropImageResultCode.DEFAULT_CAMERA_REQUEST_1_REQUEST_CODE)
+                                .setGuidelines(CropImageView.Guidelines.ON) //enable image guid lines
+                                .setCropMenuCropButtonIcon(R.drawable.checked)
+                                .setCropMenuCropButtonTitle("Crop")
+                                .start(AddressVerficationDocActivity.this);
+                    }
+                }catch(Exception e){
+                    e.printStackTrace();
                 }
                 break;
             case CAMERA_REQUEST3:
-                File imageFile1 = new File(data.getStringExtra("image"));
-                if (imageFile1 != null){
-                    CropImage.activity(Uri.fromFile(imageFile1.getAbsoluteFile()), CropImageResultCode.CAMERA_REQUEST_3_REQUEST_CODE)
-                            .setGuidelines(CropImageView.Guidelines.ON) //enable image guid lines
-                            .setCropMenuCropButtonIcon(R.drawable.checked)
-                            .setCropMenuCropButtonTitle("Crop")
-                            .start(AddressVerficationDocActivity.this);
+                try {
+                    File imageFile1 = new File(data.getStringExtra("image"));
+                    if (imageFile1 != null){
+                        CropImage.activity(Uri.fromFile(imageFile1.getAbsoluteFile()), CropImageResultCode.CAMERA_REQUEST_3_REQUEST_CODE)
+                                .setGuidelines(CropImageView.Guidelines.ON) //enable image guid lines
+                                .setCropMenuCropButtonIcon(R.drawable.checked)
+                                .setCropMenuCropButtonTitle("Crop")
+                                .start(AddressVerficationDocActivity.this);
+                    }
+                }catch (Exception e){
+                    e.printStackTrace();
                 }
                 break;
             case DEFAULT_CAMERA_REQUEST3:
-                File imageFile2 = new File(getRealPathFromURIPath(img3URI));
-                if (imageFile2 != null){
-                    CropImage.activity(Uri.fromFile(imageFile2.getAbsoluteFile()), CropImageResultCode.DEFAULT_CAMERA_REQUEST_3_REQUEST_CODE)
-                            .setGuidelines(CropImageView.Guidelines.ON) //enable image guid lines
-                            .setCropMenuCropButtonIcon(R.drawable.checked)
-                            .setCropMenuCropButtonTitle("Crop")
-                            .start(AddressVerficationDocActivity.this);
+                try {
+                    File imageFile2 = new File(getRealPathFromURIPath(img3URI));
+                    if (imageFile2 != null){
+                        CropImage.activity(Uri.fromFile(imageFile2.getAbsoluteFile()), CropImageResultCode.DEFAULT_CAMERA_REQUEST_3_REQUEST_CODE)
+                                .setGuidelines(CropImageView.Guidelines.ON) //enable image guid lines
+                                .setCropMenuCropButtonIcon(R.drawable.checked)
+                                .setCropMenuCropButtonTitle("Crop")
+                                .start(AddressVerficationDocActivity.this);
+                    }
+                }catch (Exception e){
+                    e.printStackTrace();
                 }
                 break;
             case GALLERY_REQUEST:
-                Uri uri1 = data.getData();
-                File GalleryFile1 = new File(getRealPathFromURIPath(uri1));
-                if (GalleryFile1 != null){
-                    CropImage.activity(Uri.fromFile(GalleryFile1.getAbsoluteFile()), CropImageResultCode.GALLERY_REQUEST_1_REQUEST_CODE)
-                            .setGuidelines(CropImageView.Guidelines.ON) //enable image guid lines
-                            .setCropMenuCropButtonIcon(R.drawable.checked)
-                            .setCropMenuCropButtonTitle("Crop")
-                            .start(AddressVerficationDocActivity.this);
+                try {
+                    Uri uri1 = data.getData();
+                    File GalleryFile1 = new File(getRealPathFromURIPath(uri1));
+                    if (GalleryFile1 != null){
+                        CropImage.activity(Uri.fromFile(GalleryFile1.getAbsoluteFile()), CropImageResultCode.GALLERY_REQUEST_1_REQUEST_CODE)
+                                .setGuidelines(CropImageView.Guidelines.ON) //enable image guid lines
+                                .setCropMenuCropButtonIcon(R.drawable.checked)
+                                .setCropMenuCropButtonTitle("Crop")
+                                .start(AddressVerficationDocActivity.this);
+                    }
+                }catch (Exception e){
+                    e.printStackTrace();
                 }
                 break;
             case GALLERY_REQUEST_2:
-                Uri uri2 = data.getData();
-                File GalleryFile2 = new File(getRealPathFromURIPath(uri2));
-                if (GalleryFile2 != null){
-                    CropImage.activity(Uri.fromFile(GalleryFile2.getAbsoluteFile()), CropImageResultCode.GALLERY_REQUEST_3_REQUEST_CODE)
-                            .setGuidelines(CropImageView.Guidelines.ON) //enable image guid lines
-                            .setCropMenuCropButtonIcon(R.drawable.checked)
-                            .setCropMenuCropButtonTitle("Crop")
-                            .start(AddressVerficationDocActivity.this);
+                try {
+                    Uri uri2 = data.getData();
+                    File GalleryFile2 = new File(getRealPathFromURIPath(uri2));
+                    if (GalleryFile2 != null){
+                        CropImage.activity(Uri.fromFile(GalleryFile2.getAbsoluteFile()), CropImageResultCode.GALLERY_REQUEST_3_REQUEST_CODE)
+                                .setGuidelines(CropImageView.Guidelines.ON) //enable image guid lines
+                                .setCropMenuCropButtonIcon(R.drawable.checked)
+                                .setCropMenuCropButtonTitle("Crop")
+                                .start(AddressVerficationDocActivity.this);
+                    }
+                }catch (Exception e){
+                    e.printStackTrace();
                 }
                 break;
             case CAMERA_REQUEST:
@@ -3664,7 +3693,7 @@ public class AddressVerficationDocActivity extends AppCompatActivity implements 
                             isUploadedFileSectionIsVisible();
                             //btnAadhar.setVisibility(View.GONE);
                             getDoc();
-                            Toast.makeText(getApplicationContext(),"Aadhar card front side Image has been saved successfully",Toast.LENGTH_LONG).show();
+                            Toast.makeText(getApplicationContext(),"Additional Document Image has been saved successfully",Toast.LENGTH_LONG).show();
 
                         }else {
                             showDialogForAadhhar(responseText);
