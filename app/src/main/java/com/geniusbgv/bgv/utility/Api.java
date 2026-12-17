@@ -1,6 +1,7 @@
 package com.geniusbgv.bgv.utility;
 public class Api {
-    public static String BASE_URL = "https://cloud.geniusconsultant.com/GeniusBGVAPI/";
+    //public static String BASE_URL = "https://cloud.geniusconsultant.com/GeniusBGVAPI/";
+    public static String BASE_URL = "https://bgc.geniushrtech.com/GeniusBGVAPI/";
     public static String sManageLogin = BASE_URL+"BGV/api/v2/token";
     public static String sGetCIFList = BASE_URL+"api/v2/ManageLogin/GetCIFList";
     public static String sPostLogin = BASE_URL+"api/v2/PostLogin";
